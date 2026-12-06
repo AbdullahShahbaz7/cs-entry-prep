@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3d85ff">
+<title>Entry Test Prep for CS Portion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1e3f8a;--blue:#3d85ff;--blue-d:#2d6fe8;--blue-m:#8fb8ff;--tint:#eaf1ff;--tint2:#dbe9ff;
+  --line:#d9e5ff;--muted:#5a74ab;--bg:#f4f8ff;--white:#fff;
+  --red:#e03131;--red-d:#b4232a;--red-t:#fff0f0;--red-line:#ffc9c9;
+  --sh:0 6px 24px rgba(61,133,255,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.18em}
+main{width:min(680px,100%);margin:auto;padding:14px 16px calc(96px + env(safe-area-inset-bottom))}
+.view{display:none}
+.view.on{display:block;animation:fadeUp .35s ease both}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+.sr{position:absolute;left:-9999px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:15;background:rgba(244,248,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.topbar-in{width:min(680px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em}
+.logo-mark{width:32px;height:32px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:17px}
+.top-right{display:flex;align-items:center;gap:8px}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--blue);display:grid;place-items:center;font-size:19px}
+.chip{display:flex;align-items:center;gap:7px;height:40px;padding:0 12px 0 6px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:14px;max-width:150px}
+.chip .av{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.chip span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(140deg,#5a9bff 0%,#2d6fe8 100%);color:#fff;border-radius:26px;padding:20px;box-shadow:0 14px 34px rgba(61,133,255,.28)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero:before{width:190px;height:190px;right:-60px;top:-70px}
+.hero:after{width:120px;height:120px;right:50px;bottom:-70px}
+.hero>*{position:relative;z-index:1}
+.hello{font-size:13px;opacity:.85;font-weight:600}
+.hero h1{font-size:clamp(22px,6vw,28px);line-height:1.15;margin:2px 0 14px}
+.lvl-row{display:flex;align-items:center;gap:12px}
+.lvl-badge{width:54px;height:54px;border-radius:17px;background:#fff;color:var(--blue);display:grid;place-items:center;text-align:center;line-height:1;flex:none;box-shadow:0 4px 0 rgba(0,0,0,.14)}
+.lvl-badge small{display:block;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.lvl-badge b{font-size:23px;font-weight:900}
+.xp-wrap{flex:1;min-width:0}
+.xp-txt{font-size:12.5px;font-weight:700;margin-bottom:6px;opacity:.95}
+.xp-bar{height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.xp-bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .8s cubic-bezier(.2,1,.3,1)}
+.hstats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.hstat{background:rgba(255,255,255,.15);border-radius:16px;padding:11px 6px;text-align:center;border:1px solid rgba(255,255,255,.2)}
+.hstat b{display:flex;align-items:center;justify-content:center;gap:5px;font-size:20px;font-weight:900;line-height:1.1}
+.hstat span{font-size:11.5px;font-weight:600;opacity:.88}
+.ring-s{position:relative;width:26px;height:26px}
+.ring-s svg{width:26px;height:26px;transform:rotate(-90deg)}
+.ring-s circle{fill:none;stroke-width:4.5}
+.ring-s .bg{stroke:rgba(255,255,255,.3)}
+.ring-s .fg{stroke:#fff;stroke-linecap:round;transition:stroke-dasharray .8s ease}
+
+/* sections */
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 10px}
+.sec-h h2{font-size:18px;font-weight:800}
+.link-btn{background:none;border:0;color:var(--blue);font-weight:700;font-size:14px;padding:6px 2px}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+
+/* continue card */
+.cont{display:none;align-items:center;gap:14px;width:100%;text-align:left;margin-top:16px;padding:14px 16px;background:#fff;border:2px solid var(--blue);border-bottom-width:5px;border-radius:20px;animation:fadeUp .4s both}
+.cont.on{display:flex}
+.cont-ic{width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
+.cont-b{flex:1;min-width:0}
+.cont small{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
+.cont b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cont .mini{margin-top:7px}
+.go-btn{background:var(--blue);color:#fff;border-radius:12px;padding:9px 14px;font-weight:800;font-size:13px;flex:none}
+
+/* segmented class tabs */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--tint);padding:5px;border-radius:16px}
+.seg button{border:0;background:transparent;padding:11px;border-radius:12px;font-weight:800;color:var(--muted);transition:all .2s}
+.seg button.on{background:#fff;color:var(--blue);box-shadow:0 3px 10px rgba(61,133,255,.15)}
+.class-sum{display:flex;align-items:center;gap:12px;margin:12px 2px 14px;font-size:13px;font-weight:700;color:var(--muted)}
+.class-sum .mini{flex:1}
+
+/* chapter cards */
+.chapter-list{display:grid;gap:10px}
+.ch{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;animation:fadeUp .4s both;animation-delay:calc(var(--i)*40ms);transition:transform .1s,border-color .15s}
+.ch:hover{border-color:var(--blue-m)}
+.ch:active{transform:translateY(2px);border-bottom-width:2px}
+.ch-n{width:46px;height:46px;border-radius:14px;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:16px;flex:none}
+.ch.mastered .ch-n{background:var(--blue);color:#fff}
+.ch-body{flex:1;min-width:0}
+.ch-t{font-weight:750;font-size:15.5px;line-height:1.25}
+.ch-d{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.mini{height:8px;background:var(--tint);border-radius:9px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .6s ease}
+.pill{font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;background:var(--tint);color:var(--blue);white-space:nowrap;flex:none}
+.pill.go{background:var(--blue);color:#fff}
+
+/* rank teaser */
+.teaser{display:flex;align-items:center;gap:14px;width:100%;text-align:left}
+.teaser-ic{width:46px;height:46px;border-radius:14px;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-size:22px;flex:none}
+.teaser b{display:block;font-size:16px}
+.teaser span{font-size:13px;color:var(--muted)}
+
+/* ranks */
+.me-card{background:linear-gradient(140deg,#5a9bff,#2d6fe8);color:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px rgba(61,133,255,.25)}
+.me-top{display:flex;align-items:center;gap:14px}
+.me-rank{font-size:40px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.me-name{font-weight:800;font-size:16px}
+.me-sub{font-size:12.5px;opacity:.9}
+.me-bars{margin-top:14px}
+.me-bars .xp-bar{height:10px}
+.me-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.me-tiles div{background:rgba(255,255,255,.15);border-radius:13px;padding:9px 4px;text-align:center}
+.me-tiles b{display:block;font-size:18px;font-weight:900}
+.me-tiles span{font-size:11px;opacity:.9}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;margin:8px 0 8px;padding:40px 2px 0}
+.pd{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;animation:fadeUp .5s both}
+.pd.p1{animation-delay:.15s}.pd.p2{animation-delay:.05s}.pd.p3{animation-delay:.25s}
+.pd-av{position:relative;width:56px;height:56px;border-radius:50%;background:var(--tint);color:var(--blue);border:3px solid var(--blue-m);display:grid;place-items:center;font-weight:900;font-size:21px}
+.pd.p1 .pd-av{width:68px;height:68px;font-size:26px;background:var(--blue);color:#fff;border-color:var(--blue-d)}
+.pd .crown{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);color:var(--blue);font-size:26px;line-height:1}
+.pd-name{font-weight:800;font-size:13.5px;margin-top:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd-score{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.pd-base{width:100%;border-radius:14px 14px 0 0;display:grid;place-items:start center;padding-top:8px;font-size:26px;font-weight:900;color:#fff}
+.pd.p1 .pd-base{height:104px;background:linear-gradient(180deg,var(--blue),var(--blue-d))}
+.pd.p2 .pd-base{height:78px;background:var(--blue-m)}
+.pd.p3 .pd-base{height:58px;background:var(--tint2);color:var(--blue)}
+.pd.me .pd-name{color:var(--blue)}
+.pd.empty{visibility:hidden}
+.lb{background:#fff;border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.lb-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
+.lb-row:first-child{border-top:0}
+.lb-row.me{background:var(--tint)}
+.lb-rank{width:28px;font-weight:900;color:var(--blue);text-align:center;flex:none}
+.lb-av{width:38px;height:38px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-weight:800;flex:none}
+.lb-row.me .lb-av{background:var(--blue);color:#fff}
+.lb-main{flex:1;min-width:0}
+.lb-name{font-weight:750;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-bar{height:6px;background:var(--tint);border-radius:9px;margin-top:5px;overflow:hidden}
+.lb-row.me .lb-bar{background:#fff}
+.lb-bar i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.lb-meta{text-align:right;font-size:12px;color:var(--muted);line-height:1.3;flex:none}
+.lb-meta b{color:var(--ink);font-size:15px}
+.gap{text-align:center;color:var(--muted);letter-spacing:.3em;padding:2px 0;font-weight:800;border-top:1px solid var(--line)}
+.empty-box{padding:26px 18px;text-align:center;color:var(--muted);font-weight:600;font-size:14px}
+.skel{height:56px;border-radius:14px;margin:10px 14px;background:linear-gradient(90deg,var(--tint) 25%,#f6f9ff 50%,var(--tint) 75%);background-size:200% 100%;animation:shim 1.2s infinite}
+
+/* quiz */
+.qhead{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+.qbar{flex:1;height:16px;background:var(--tint2);border-radius:99px;overflow:hidden}
+.qbar i{display:block;position:relative;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .45s cubic-bezier(.3,1.4,.5,1)}
+.qbar i:after{content:"";position:absolute;left:8px;right:8px;top:4px;height:4px;border-radius:4px;background:rgba(255,255,255,.4)}
+.combo{display:flex;align-items:center;gap:3px;min-width:54px;justify-content:flex-end;font-weight:900;font-size:17px;color:var(--blue-m)}
+.combo.hot{color:var(--blue)}
+.combo.bump .ic{animation:bump .45s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:12px}
+.qmeta .l{display:flex;flex-direction:column;min-width:0}
+.qmeta .l b{color:var(--ink);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qmeta .r{text-align:right;flex:none}
+.q-card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px 18px;box-shadow:var(--sh);margin-bottom:14px}
+.question{font-size:clamp(19px,5vw,24px);line-height:1.32;font-weight:800;letter-spacing:-.02em}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;text-align:left;padding:12px 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:#fff;font-weight:650;line-height:1.3;transition:transform .08s,background .15s,border-color .15s}
+.option:hover:not(:disabled){border-color:var(--blue-m);background:#fbfdff}
+.option:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px}
+.option:disabled{cursor:default}
+.ltr{width:34px;height:34px;border-radius:11px;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:14px;color:var(--blue);flex:none}
+.opt-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.mark{font-size:20px;display:none}
+.option.correct{border-color:var(--blue-d);background:var(--blue);color:#fff;animation:pop .35s}
+.option.correct .ltr{background:#fff;color:var(--blue);border-color:#fff}
+.option.correct .mark{display:block}
+.option.incorrect{border-color:var(--red);background:var(--red-t);color:var(--red-d);animation:shake .4s}
+.option.incorrect .ltr{border-color:var(--red);color:var(--red)}
+.option.incorrect .mark{display:block;color:var(--red)}
+.option.dim{opacity:.5}
+.qfoot{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.btn{border:0;border-radius:14px;padding:13px 20px;font-weight:800;font-size:15px;min-height:50px;border-bottom:4px solid transparent;transition:transform .08s}
+.btn:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--blue);color:#fff;border-bottom-color:var(--blue-d)}
+.btn.secondary{background:#fff;color:var(--blue);border:2px solid var(--line);border-bottom-width:4px}
+.btn.danger{background:var(--red);color:#fff;border-bottom-color:var(--red-d)}
+.btn.block{width:100%}
+.restart{text-align:center;margin-top:10px}
+.xp-pop{position:fixed;z-index:60;transform:translate(-50%,-50%);font-weight:900;font-size:22px;color:#fff;background:var(--blue);padding:4px 12px;border-radius:99px;pointer-events:none;animation:floatUp .9s ease-out forwards;box-shadow:0 6px 16px rgba(61,133,255,.4)}
+
+/* feedback sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;transform:translateY(112%);transition:transform .32s cubic-bezier(.2,1,.3,1);padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-top:3px solid}
+.sheet.show{transform:none}
+.sheet.good{background:var(--tint);border-color:var(--blue-m);color:var(--ink)}
+.sheet.bad{background:var(--red-t);border-color:var(--red-line);color:var(--red-d)}
+.sheet-in{width:min(680px,100%);margin:auto}
+.sheet-h{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;margin-bottom:4px}
+.sheet-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:18px;flex:none}
+.good .sheet-ic{background:var(--blue)}
+.bad .sheet-ic{background:var(--red)}
+.sheet-xp{margin-left:auto;font-size:14px;background:var(--blue);color:#fff;border-radius:99px;padding:3px 11px;display:none}
+.good .sheet-xp.on{display:block}
+.sheet-t{font-size:14.5px;line-height:1.45;margin:0 0 14px;font-weight:550}
+.good .sheet-t{color:var(--ink)}
+.sheet-act{display:flex;gap:10px}
+.sheet-act .btn.secondary{flex:none;width:54px;padding:0;display:grid;place-items:center;font-size:20px}
+.sheet-act .btn.primary,.sheet-act .btn.danger{flex:1}
+body.has-sheet main{padding-bottom:calc(230px + env(safe-area-inset-bottom))}
+
+/* result */
+.res{text-align:center}
+.res-chapter{font-size:13px;font-weight:700;color:var(--muted);margin-top:6px}
+.score-ring{position:relative;width:170px;height:170px;margin:16px auto 6px}
+.score-ring svg{width:170px;height:170px;transform:rotate(-90deg)}
+.score-ring circle{fill:none;stroke-width:12}
+.score-ring .bg{stroke:var(--tint2)}
+.score-ring .fg{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1.3s cubic-bezier(.2,.9,.3,1)}
+.score-num{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;font-weight:900;letter-spacing:-.04em;color:var(--blue)}
+.stars{display:flex;justify-content:center;gap:8px;font-size:40px;margin:2px 0 6px}
+.star{color:var(--tint2);transform:scale(.6);opacity:.6;transition:all .45s cubic-bezier(.3,1.8,.5,1)}
+.star.on{color:var(--blue);transform:scale(1);opacity:1}
+.result-title{font-size:28px;font-weight:900}
+.result-sub{color:var(--muted);margin:4px 0 4px;font-weight:600}
+.best-badge{display:none;margin:8px auto 0;width:max-content;background:var(--blue);color:#fff;border-radius:99px;padding:5px 14px;font-weight:800;font-size:13px}
+.best-badge.on{display:block;animation:pop .5s}
+.score-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 10px}
+.stat{padding:13px 6px;background:#fff;border:2px solid var(--line);border-radius:16px}
+.stat b{display:block;font-size:24px;font-weight:900}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.stat.red b{color:var(--red)}
+.stat.blue b{color:var(--blue)}
+.stats2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stats2 .stat{background:var(--tint);border-color:var(--tint)}
+.stats2 .stat b{font-size:19px}
+.result-actions{display:grid;gap:10px;margin:18px 0 8px}
+.rev-h{display:flex;align-items:center;justify-content:space-between;margin:26px 0 10px;text-align:left}
+.rev-h h2{font-size:18px;font-weight:800}
+.filters{display:flex;gap:6px}
+.fbtn{border:2px solid var(--line);background:#fff;border-radius:99px;padding:5px 13px;font-size:13px;font-weight:800;color:var(--muted)}
+.fbtn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.review{text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.review.bad{border-color:var(--red-line)}
+.review h3{font-size:15px;margin:0 0 8px;line-height:1.35}
+.review p{font-size:13.5px;margin:3px 0;color:var(--muted)}
+.review .st{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:12.5px;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.st.ok{background:var(--tint);color:var(--blue)}
+.st.no{background:var(--red-t);color:var(--red-d)}
+.st.sk{background:var(--tint2);color:var(--ink)}
+.review .yours.no{color:var(--red-d);font-weight:700}
+.review .right{color:var(--blue);font-weight:700}
+.review .why{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;background:#fff;border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav.on{display:block}
+.nav-in{width:min(680px,100%);margin:auto;display:flex}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;background:none;border:0;font-size:12px;font-weight:800;color:var(--muted)}
+.nav button .ic{font-size:23px}
+.nav button.on{color:var(--blue)}
+
+/* toast + fx */
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));z-index:70;transform:translate(-50%,-140%);transition:transform .4s cubic-bezier(.3,1.6,.5,1);background:var(--blue);color:#fff;font-weight:800;padding:10px 18px;border-radius:99px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 26px rgba(61,133,255,.4);white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+.toast.red{background:var(--red)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(30,63,138,.7);display:none;place-items:center;padding:20px;z-index:90}
+.modal.show{display:grid}
+.modal-card{background:#fff;border-radius:24px;padding:24px;width:min(400px,100%);animation:pop .35s}
+.modal-card .badge{width:56px;height:56px;border-radius:18px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:28px;margin-bottom:12px}
+.modal-card h2{font-size:22px;font-weight:900;margin-bottom:6px}
+.modal-card p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.modal-card label{font-size:13px;font-weight:800}
+.modal-card input{width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;font:inherit;margin:6px 0 14px;color:var(--ink);font-size:16px}
+.modal-card input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--tint)}
+.modal-err{color:var(--red);font-size:13px;font-weight:700;margin:-4px 0 12px;display:none}
+
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue-m);outline-offset:2px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.6) rotate(-8deg)}100%{transform:scale(1)}}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-70%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-220%) scale(1)}}
+@keyframes shim{to{background-position:-200% 0}}
+@media(min-width:720px){main{padding-top:24px}.result-actions{grid-template-columns:1fr 1fr}.result-actions .block-all{grid-column:1/-1}}
+@media(max-width:360px){.hstat b{font-size:17px}.lvl-badge{width:48px;height:48px}.pd-av{width:48px;height:48px}.pd.p1 .pd-av{width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- refined minimal theme ---- */
+:root{--grad:linear-gradient(135deg,#7db3ff 0%,#4a8dff 50%,#3a78f5 100%);--grad-soft:linear-gradient(135deg,#8fbcff,#4f92ff);--line:#e3edff;--sh:0 4px 20px rgba(74,141,255,.08)}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f7faff;letter-spacing:-.005em}
+button,input{font-family:inherit}
+.hero,.me-card{background:var(--grad);box-shadow:0 14px 34px rgba(74,141,255,.28)}
+.logo-mark,.cont-ic,.lvl-badge+.x,.btn.primary,.go-btn,.pill.go,.ch.mastered .ch-n,.toast,.xp-pop,.best-badge,.chip .av,.lb-row.me .lb-av,.pd.p1 .pd-av,.good .sheet-ic,.sheet-xp,.fbtn.on,.seg button.on.x{background:var(--grad)}
+.btn.primary{border-bottom-color:transparent;box-shadow:0 6px 16px rgba(74,141,255,.3)}
+.btn.danger{border-bottom-color:transparent;box-shadow:0 6px 16px rgba(224,49,49,.22)}
+.qbar i,.mini i,.lb-bar i,.pd.p1 .pd-base{background:var(--grad)}
+.qbar{height:10px;background:#e8f1ff}.qbar i:after{display:none}
+.mini{height:6px;background:#eaf2ff}
+.option.correct{background:var(--grad);border-color:transparent;box-shadow:0 6px 16px rgba(74,141,255,.3)}
+.pd.p2 .pd-base{background:var(--grad-soft)}
+.score-ring .fg{stroke:#4a8dff}
+/* lighter, flatter surfaces */
+.card,.q-card,.ch,.option,.stat,.review,.lb,.btn.secondary,.icon-btn,.chip,.fbtn{border-width:1px;border-bottom-width:1px;box-shadow:none}
+.q-card,.card{box-shadow:var(--sh)}
+.ch,.option,.btn.secondary{border-bottom-width:1px}
+.ch:active,.option:active:not(:disabled),.btn:active:not(:disabled){transform:scale(.985);border-bottom-width:1px}
+.cont{border-width:1px;border-bottom-width:1px;border-color:#b9d3ff;box-shadow:var(--sh)}
+.option.incorrect{border-width:1px}
+.ltr{border-width:1px;border-radius:10px}
+.option{min-height:56px;font-weight:600}
+.question{font-weight:700}
+.ch-t{font-weight:700}
+.seg{background:#eef4ff}
+.sheet{border-top-width:1px}
+/* calmer weights */
+.lvl-badge b,.hstat b,.me-rank,.score-num,.stat b,.pd-base,.pd-av,.result-title,.sheet-h,.combo,.ch-n,.xp-pop{font-weight:800}
+.hero h1{font-weight:800;letter-spacing:-.03em}
+.lvl-badge{box-shadow:0 6px 14px rgba(30,63,138,.18)}
+.hstat,.me-tiles div{background:rgba(255,255,255,.18);border:0}
+
+/* rank/hero tweaks */
+.lvl-badge{min-width:58px;width:auto;padding:0 10px}
+.lvl-badge b{font-size:22px;white-space:nowrap}
+.hstat b{font-size:clamp(15px,4.6vw,19px);white-space:nowrap;justify-content:center}
+/* header tabs (replace bottom nav so third-party badges never cover it) */
+.nav{position:static;display:none;border:0;background:none;padding:0}
+.nav.on{display:block}
+.nav-in{width:min(680px,100%);margin:auto;padding:0 16px}
+.nav button{flex-direction:row;justify-content:center;gap:7px;padding:9px 0 10px;font-size:14px;border-bottom:3px solid transparent}
+.nav button .ic{font-size:19px}
+.nav button.on{border-bottom-color:var(--blue)}
+main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+/* keep action buttons clear of bottom-right overlays */
+.sheet{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+body.has-sheet main{padding-bottom:calc(290px + env(safe-area-inset-bottom))}
+/* toast fully hidden until shown */
+.toast{opacity:0;visibility:hidden;box-shadow:none;transform:translate(-50%,-220%);transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .25s,visibility .4s}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);box-shadow:0 10px 26px rgba(74,141,255,.4)}
+.hstats{grid-template-columns:repeat(3,1fr);margin-top:4px}
+.hstat{padding:12px 4px}
+.hstat b{font-size:clamp(16px,5vw,20px)}
+.hstat span{font-size:11.5px}
+
+/* gold #1, calm #2/#3 */
+.gold{color:#ffd95a!important;text-shadow:0 0 16px rgba(255,217,90,.65)}
+.pd .crown{color:#f5b400}
+.pd.p1 .crown{font-size:30px;filter:drop-shadow(0 2px 5px rgba(245,164,0,.55));animation:bob 1.8s ease-in-out infinite}
+.pd.p1 .pd-av{width:74px;height:74px;font-size:28px;background:linear-gradient(145deg,#ffe486,#f5b400);border:3px solid #e29a00;color:#6b4200;animation:goldglow 2s ease-in-out infinite}
+.pd.p1 .pd-base{height:124px;background:linear-gradient(180deg,#ffe486 0%,#f5b400 100%);color:#7a4a00;position:relative;overflow:hidden;font-size:30px;box-shadow:0 10px 24px rgba(245,180,0,.35)}
+.pd.p1 .pd-base:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:sweep 2.6s ease-in-out infinite}
+.pd.p1 .pd-name{color:#8a5a00;font-size:14.5px}
+.pd.p1 .pd-score{color:#b27800}
+.pd.p2 .pd-av{border-color:#8fb8ff;background:#eaf2ff}
+.pd.p2 .pd-base{background:linear-gradient(180deg,#b4d2ff,#8fb8ff);color:#fff}
+.pd.p3 .pd-av{border-color:#c4dbff}
+.pd.p3 .pd-base{background:#e3eeff;color:#5a9bff}
+@keyframes goldglow{0%,100%{box-shadow:0 0 0 0 rgba(245,180,0,.55)}50%{box-shadow:0 0 0 14px rgba(245,180,0,0)}}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-4px)}}
+@keyframes sweep{to{left:130%}}
+
+.hero .hello{font-size:16px;font-weight:700;opacity:1}
+.rank-hero{margin:4px 0 18px;line-height:1}
+.rank-hero small{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;opacity:.9;margin-bottom:6px}
+.rank-hero b{display:block;font-size:clamp(68px,24vw,104px);font-weight:800;letter-spacing:-.05em;color:#fff;text-shadow:0 6px 24px rgba(11,42,107,.25)}
+.hstats{grid-template-columns:repeat(2,1fr);margin-top:0}
+.hstat b{font-size:clamp(17px,5.4vw,21px)}
+
+.rank-hero b.rank-1{color:#ffd95a;text-shadow:0 0 28px rgba(255,217,90,.7),0 6px 24px rgba(11,42,107,.25)}
+.rank-hero b.rank-2{color:#c9defe;text-shadow:0 0 22px rgba(201,222,254,.55),0 6px 24px rgba(11,42,107,.25)}
+.rank-hero b.rank-3{color:#9fc3ff;text-shadow:0 6px 24px rgba(11,42,107,.3)}
+
+
+/* vertical leaderboard */
+.lb-row{gap:12px;padding:14px}
+.lb-rank{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--blue);background:var(--tint);flex:none}
+.lb-row.me{box-shadow:inset 4px 0 0 var(--blue)}
+.lb-sub{font-size:12px;color:var(--muted);font-weight:600;margin-top:1px}
+.lb-acc{text-align:right;flex:none;line-height:1.1}
+.lb-acc b{display:block;font-size:19px;font-weight:800;color:var(--blue)}
+.lb-acc span{font-size:11px;color:var(--muted);font-weight:600}
+.lb-row.top1{background:linear-gradient(90deg,#fff5cf,#fffdf3);box-shadow:inset 4px 0 0 #f5b400}
+.lb-row.top1 .lb-rank{background:linear-gradient(145deg,#ffe486,#f5b400);color:#7a4a00;font-size:17px;animation:goldglow 2s ease-in-out infinite}
+.lb-row.top1 .lb-av{background:linear-gradient(145deg,#ffe486,#f5b400);color:#6b4200}
+.lb-row.top1 .lb-name{color:#8a5a00}
+.lb-row.top1 .lb-bar{background:#fff0bd}
+.lb-row.top1 .lb-bar i{background:linear-gradient(90deg,#ffe486,#f5b400)}
+.lb-row.top1 .lb-acc b{color:#b27800}
+.lb-row.top2{background:#f1f6ff}
+.lb-row.top2 .lb-rank{background:linear-gradient(145deg,#c9defe,#8fb8ff);color:#fff}
+.lb-row.top3{background:#f7faff}
+.lb-row.top3 .lb-rank{background:#dbe9ff;color:#5a9bff}
+.lb-row.me:not(.top1){background:var(--tint)}
+#meCard{margin-bottom:16px}.lb-sub{line-height:1.35}
+
+/* home rank colours: 1 gold, 2 silver, 3 bronze, 4+ white */
+.rank-hero b.rank-2{color:#e6edf7;text-shadow:0 0 22px rgba(230,237,247,.7),0 6px 24px rgba(11,42,107,.25)}
+.rank-hero b.rank-3{color:#ffb070;text-shadow:0 0 22px rgba(255,150,70,.55),0 6px 24px rgba(11,42,107,.25)}
+.me-rank.silver{color:#e6edf7;text-shadow:0 0 16px rgba(230,237,247,.7)}
+.me-rank.bronze{color:#ffb070;text-shadow:0 0 16px rgba(255,150,70,.55)}
+
+/* leaderboard table polish (rank 1 yellow row untouched) */
+.lb{box-shadow:0 8px 24px rgba(61,133,255,.10)}
+.lb-head{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--tint);border-bottom:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lb-head .h-rank{width:34px;text-align:center;flex:none}
+.lb-head .h-name{flex:1;padding-left:50px}
+.lb-head .h-acc{text-align:right;flex:none}
+.lb-row{transition:background .15s}
+.lb-row:not(.top1):not(.me):hover{background:#f4f8ff}
+.lb-bar{height:7px}
+.lb-row.top2 .lb-rank{background:linear-gradient(145deg,#eef2f8,#aab6c8);color:#fff;text-shadow:0 1px 2px rgba(60,75,100,.35);box-shadow:0 0 0 3px #e3e9f3}
+.lb-row.top2 .lb-av{background:#e3e9f3;color:#4a5b78}
+.lb-row.top2{background:linear-gradient(90deg,#f1f4f9,#fafbfd);box-shadow:inset 4px 0 0 #aab6c8}
+.lb-row.top2 .lb-bar i{background:linear-gradient(90deg,#c9d3e2,#8d9bb3)}
+.lb-row.top3 .lb-rank{background:linear-gradient(145deg,#ffd2a8,#d98a4a);color:#fff;text-shadow:0 1px 2px rgba(110,60,10,.35);box-shadow:0 0 0 3px #fbe6d3}
+.lb-row.top3 .lb-av{background:#fbe6d3;color:#8a4f1c}
+.lb-row.top3{background:linear-gradient(90deg,#fff3e8,#fffaf5);box-shadow:inset 4px 0 0 #d98a4a}
+.lb-row.top3 .lb-bar i{background:linear-gradient(90deg,#f2b987,#d98a4a)}
+.lb-row.me:not(.top1):not(.top2):not(.top3){background:var(--tint)}
+.lb-acc b{font-variant-numeric:tabular-nums}
+.me-actions{display:flex;flex-direction:column;gap:10px}
+.modal-card .warn{background:var(--red-t);border:1px solid var(--red-line);color:var(--red-d);border-radius:14px;padding:12px 14px;font-size:13.5px;font-weight:700;margin:0 0 14px}
+.modal-card .warn b{font-weight:900}
+.modal-card .exact{font-weight:900;color:var(--ink);word-break:break-all}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <div class="logo"><span class="logo-mark" data-ic="bolt"></span><span>CS Entry Prep</span></div>
+    <div class="top-right">
+      <button class="chip" id="chip" type="button" aria-label="Open leaderboard"><span class="av" id="chipAv">?</span><span id="chipName">Guest</span></button>
+    </div>
+  </div>
+<nav class="nav" id="nav"><div class="nav-in">
+  <button type="button" data-go="home" class="on"><span data-ic="book"></span>Practice</button>
+  <button type="button" data-go="ranks"><span data-ic="trophy"></span>Ranks</button>
+</div></nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="v-home" class="view">
+    <div class="hero">
+      <div class="hello" id="hello">Welcome</div>
+      <div class="rank-hero"><small>YOUR RANK</small><b id="stRank">–</b></div>
+      <div class="hstats">
+        <div class="hstat"><b id="stDone">0/0</b><span>MCQs done</span></div>
+        <div class="hstat"><b id="stAcc">0/0</b><span id="stAccPct">0% accuracy</span></div>
+      </div>
+    </div>
+
+    <button class="cont" id="cont" type="button">
+      <span class="cont-ic" data-ic="play"></span>
+      <span class="cont-b"><small>Continue where you left off</small><b id="contName"></b><div class="mini"><i id="contBar"></i></div></span>
+      <span class="go-btn">Resume</span>
+    </button>
+
+    <div class="sec-h"><h2>Practice</h2></div>
+    <div class="seg" id="seg" role="tablist">
+      <button type="button" data-c="11">11th Class</button>
+      <button type="button" data-c="12">12th Class</button>
+    </div>
+    <div class="class-sum"><span id="classSum">0 of 9 mastered</span><div class="mini"><i id="classBar"></i></div></div>
+    <div class="chapter-list" id="chapterList"></div>
+  </section>
+
+  <!-- RANKS -->
+  <section id="v-ranks" class="view">
+    <div class="sec-h" style="margin-top:6px"><h2>Leaderboard</h2><button class="link-btn" id="refresh" type="button">Refresh</button></div>
+    <div id="meCard"></div>
+    <div class="podium" id="podium"></div>
+    <div class="lb" id="lbList"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="v-quiz" class="view" aria-live="polite">
+    <div class="qhead">
+      <button class="icon-btn" id="qClose" type="button" aria-label="Back to chapters" data-ic="back"></button>
+      <div class="qbar"><i id="progressFill"></i></div>
+      <div class="combo" id="combo"><span data-ic="flame"></span><span id="comboN">0</span></div>
+    </div>
+    <div class="qmeta">
+      <div class="l"><b id="chapterLabel">Chapter 1</b><span id="counter">Question 1 of 6</span></div>
+      <div class="r"><span id="timer">Time 00:00</span><br><span id="liveCorrect">0 correct</span> · <span id="liveIncorrect">0 incorrect</span></div>
+    </div>
+    <div class="q-card"><h1 class="question" id="question"></h1></div>
+    <div class="options" id="options"></div>
+    <div class="qfoot" id="qfoot">
+      <button class="btn secondary" id="previous" type="button">Previous</button>
+      <button class="btn secondary" id="skip" type="button">Skip</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="v-result" class="view res">
+    <div style="text-align:left"><button class="icon-btn" id="resBack" type="button" aria-label="Back to chapters" data-ic="back"></button></div>
+    <div class="res-chapter" id="resultChapter">Chapter complete</div>
+    <div class="score-ring">
+      <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52" pathLength="100"/></svg>
+      <div class="score-num" id="scorePercent">0%</div>
+    </div>
+    <div class="stars" id="stars"></div>
+    <h1 class="result-title" id="resultTitle">Well done!</h1>
+    <p class="result-sub" id="resultSummary"></p>
+    <div class="best-badge" id="bestBadge">New personal best!</div>
+    <div class="score-stats">
+      <div class="stat blue"><b id="correctCount">0</b><span>Correct</span></div>
+      <div class="stat red"><b id="incorrectCount">0</b><span>Incorrect</span></div>
+      <div class="stat"><b id="skippedCount">0</b><span>Skipped</span></div>
+    </div>
+    <div class="stats2">
+      <div class="stat"><b id="rXP">0</b><span>XP earned</span></div>
+      <div class="stat"><b id="rCombo">0</b><span>Best streak</span></div>
+      <div class="stat"><b id="rTime">0:00</b><span>Time</span></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn primary block" id="retry" type="button">Try again</button>
+    </div>
+    <div class="rev-h"><h2>Answer review</h2><div class="filters"><button class="fbtn on" data-f="all" type="button">All</button><button class="fbtn" data-f="bad" type="button">Mistakes</button></div></div>
+    <div id="reviewList"></div>
+  </section>
+</main>
+
+<!-- feedback sheet -->
+<div class="sheet" id="sheet" role="status" aria-live="polite">
+  <div class="sheet-in">
+    <div class="sheet-h"><span class="sheet-ic" id="sheetIc"></span><span id="sheetTitle">Correct!</span><span class="sheet-xp" id="sheetXp">+10 XP</span></div>
+    <p class="sheet-t" id="sheetText"></p>
+    <div class="sheet-act">
+      <button class="btn secondary" id="prev2" type="button" aria-label="Previous question" data-ic="back"></button>
+      <button class="btn primary" id="next" type="button" disabled>Next</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<div class="modal" id="nameModal" role="alertdialog" aria-modal="true" aria-labelledby="nameTitle">
+  <div class="modal-card">
+    <h2 id="nameTitle">Name can't be changed</h2>
+    <p>You cannot change your name. Your scoreboard score is saved under the name you joined with.</p>
+    <div class="me-actions">
+      <button class="btn primary block" id="nameOk" type="button">OK</button>
+      <button class="btn danger block" id="delOpen" type="button">Delete my rank &amp; data</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="delModal" role="alertdialog" aria-modal="true" aria-labelledby="delTitle">
+  <form class="modal-card" id="delForm" autocomplete="off">
+    <h2 id="delTitle">Delete your data?</h2>
+    <div class="warn"><b>This cannot be undone.</b> Your rank, score and scoreboard entry will be deleted <b>forever</b> from the database.</div>
+    <p>To confirm, type your exact name: <span class="exact" id="delExact"></span></p>
+    <label for="delInput">Your exact name</label>
+    <input id="delInput" placeholder="Type your name exactly" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="modal-err" id="delErr"></div>
+    <button class="btn danger block" id="delConfirm" type="submit" disabled>Delete forever</button>
+    <button class="btn secondary block" id="delCancel" type="button" style="margin-top:10px">Cancel</button>
+  </form>
+</div>
+
+<div class="modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+  <form class="modal-card" id="joinForm" autocomplete="off">
+    <div class="badge" data-ic="trophy"></div>
+    <h2 id="joinTitle">Join the scoreboard</h2>
+    <p id="joinNote" style="display:none">Your scoreboard score is saved under your current name, so a new name starts with a fresh score.</p>
+    <p id="joinIntro">Enter your name to appear on the scoreboard. <b>(You can also use a nickname or an anonymous name to hide your personal name if you want.)</b> You will be asked only once.</p>
+    <label for="joinName">Your name or nickname</label>
+    <input id="joinName" maxlength="20" placeholder="e.g. Ali, or any nickname" required>
+    <div class="modal-err" id="joinErr"></div>
+    <button class="btn primary block" id="joinBtn" type="submit">Continue</button>
+    <button class="btn secondary block" id="joinCancel" type="button" style="display:none;margin-top:10px">Cancel</button>
+  </form>
+</div>
+
+<script>
+const bank={
+1:{name:"Software Development",questions:[
+{q:"Which stage identifies what a software system must do?",a:["Testing","Requirement analysis","Deployment","Maintenance"],k:1,e:"Requirement analysis identifies users’ needs and defines what the system must do."},
+{q:"What is the main purpose of a prototype?",a:["To present an early model","To replace all testing","To store final data","To publish the software"],k:0,e:"A prototype is an early model used to explore ideas and collect feedback."},
+{q:"Which model follows development stages in sequence?",a:["Agile","Spiral","Waterfall","RAD"],k:2,e:"The Waterfall model moves through defined phases one after another."},
+{q:"What is debugging?",a:["Writing requirements","Finding and fixing errors","Installing software","Designing a database"],k:1,e:"Debugging means locating the cause of errors and correcting them."},
+{q:"Which activity checks whether software meets requirements?",a:["Testing","Coding","Planning","Deployment"],k:0,e:"Testing checks whether the software works as expected and meets requirements."},
+{q:"A software update after release is part of:",a:["Analysis","Maintenance","Initial design","Feasibility"],k:1,e:"Maintenance includes fixing and improving software after its release."}
+]},
+2:{name:"Python Programming",questions:[
+{q:"Which symbol is used for a single-line comment in Python?",a:["//","#","<!--","**"],k:1,e:"Python uses # to write a single-line comment."},
+{q:"Which data type stores True or False?",a:["int","str","bool","float"],k:2,e:"The bool data type stores either True or False."},
+{q:"What is the result of 7 // 2 in Python?",a:["3.5","3","4","1"],k:1,e:"// performs floor division. The result is 3."},
+{q:"Which function displays output?",a:["input()","type()","print()","range()"],k:2,e:"print() displays text or values on the screen."},
+{q:"Which operator checks equality?",a:["=","==",":=","!="],k:1,e:"== compares two values. A single = assigns a value."},
+{q:"What does input() return by default?",a:["Integer","Float","String","Boolean"],k:2,e:"input() returns the entered value as a string."},
+{q:"Which collection is ordered and changeable?",a:["Tuple","List","String","Set"],k:1,e:"A list preserves item order and can be changed."},
+{q:"What is the output of len('UET')?",a:["2","3","4","UET"],k:1,e:"len() counts the characters. UET has 3 characters."}
+]},
+3:{name:"Algorithms",questions:[
+{q:"An algorithm is:",a:["A programming language","A finite step-by-step solution","A computer device","A data type"],k:1,e:"An algorithm is a clear, finite sequence of steps used to solve a problem."},
+{q:"Which flowchart symbol represents a decision?",a:["Rectangle","Oval","Diamond","Parallelogram"],k:2,e:"A diamond represents a decision or condition in a flowchart."},
+{q:"What is the first step in solving a computational problem?",a:["Understand the problem","Write code immediately","Run the program","Print the result"],k:0,e:"First identify the problem, its inputs, expected outputs, and constraints."},
+{q:"Which search method checks items one by one?",a:["Binary search","Linear search","Hashing","Sorting"],k:1,e:"Linear search checks elements one after another until it finds the target."},
+{q:"Binary search requires the data to be:",a:["Random","Sorted","Duplicated","Reversed"],k:1,e:"Binary search halves the search range, so the data must be sorted."},
+{q:"Which is a property of a good algorithm?",a:["Infinite steps","Ambiguous instructions","Finite steps","No output"],k:2,e:"A valid algorithm must finish after a finite number of steps."}
+]}
+};
+const extra={"1": [{"q": "Which is NOT a requirement-gathering activity?", "a": ["Interviews and surveys", "Observation", "Document review", "Performance testing"], "k": 3, "e": "Performance testing belongs to the testing phase."}, {"q": "“System must be available 99.9% of the time” is a:", "a": ["Functional requirement", "Non-functional requirement", "Use case", "Test case"], "k": 1, "e": "Availability describes how well the system performs, so it is non-functional."}, {"q": "Flowcharts, mockups and architecture are produced in the:", "a": ["Testing phase", "Design phase", "Deployment phase", "Maintenance phase"], "k": 1, "e": "The design phase plans how the software will look and work."}, {"q": "Checking behaviour under heavy traffic is:", "a": ["Compatibility testing", "Performance testing", "Unit testing", "Acceptance testing"], "k": 1, "e": "Performance testing measures speed and stability under load."}, {"q": "Compatibility testing checks that software:", "a": ["Is fast", "Is secure", "Works on different devices and operating systems", "Has no syntax errors"], "k": 2, "e": "Compatibility testing covers different devices, OS and browsers."}, {"q": "Which is a limitation of the Waterfall model?", "a": ["Easy to understand", "Inflexible to changes", "Clear phases", "Sequential flow"], "k": 1, "e": "Going back to change earlier phases is costly in Waterfall."}, {"q": "Waterfall suits projects with:", "a": ["Changing requirements", "Small size and fixed requirements", "No planning", "Unknown goals"], "k": 1, "e": "Waterfall works when requirements are clear and fixed."}, {"q": "Regularly merging code into a central repository is:", "a": ["Pair programming", "Continuous integration", "Debugging", "Compiling"], "k": 1, "e": "Continuous integration finds integration problems early."}, {"q": "Writing tests before writing code is:", "a": ["TDD", "CI", "Pair programming", "Waterfall"], "k": 0, "e": "Test-Driven Development writes tests first."}, {"q": "Two developers sharing one computer is:", "a": ["TDD", "Continuous integration", "Pair programming", "Unit testing"], "k": 2, "e": "One codes while the other reviews in real time."}, {"q": "A limitation of Agile is:", "a": ["Customer feedback", "Flexibility", "Less predictable timeline and scope", "Frequent delivery"], "k": 2, "e": "Because plans keep changing, scope and timeline are harder to predict."}, {"q": "Which does NOT affect cost estimation?", "a": ["Team size", "Technology stack", "Project duration", "Colour of the logo"], "k": 3, "e": "Logo colour has no effect on development cost."}, {"q": "Correct risk management order is:", "a": ["Analyze, Identify, Monitor, Mitigate", "Identify, Analyze, Mitigate, Monitor", "Mitigate, Monitor, Identify, Analyze", "Monitor, Identify, Mitigate, Analyze"], "k": 1, "e": "Identify risks, analyze them, plan mitigation, then monitor."}, {"q": "Resource shortage is which type of risk?", "a": ["Technical", "Operational", "External", "Legal"], "k": 1, "e": "Resource shortages are operational risks."}, {"q": "A use case diagram shows the system from the:", "a": ["Compiler’s view", "Database’s view", "User’s perspective", "Hardware’s view"], "k": 2, "e": "It shows actors and the functions they use."}, {"q": "Which diagram shows messages between objects in time order?", "a": ["Class diagram", "Sequence diagram", "Use case diagram", "Activity diagram"], "k": 1, "e": "Sequence diagrams show interaction order over time."}, {"q": "Which design pattern allows only one object to be created?", "a": ["Factory", "Observer", "Singleton", "Strategy"], "k": 2, "e": "Singleton ensures a single shared instance."}, {"q": "Testing done by end users before release is:", "a": ["Unit testing", "System testing", "User acceptance testing", "Performance testing"], "k": 2, "e": "UAT confirms the software is ready for release."}, {"q": "Which translator converts code line by line?", "a": ["Compiler", "Interpreter", "Linker", "Editor"], "k": 1, "e": "Python uses an interpreter, while a compiler translates all code at once."}], "2": [{"q": "Which is an INVALID variable name?", "a": ["age1", "_x", "student_name", "2nd_place"], "k": 3, "e": "A name cannot start with a digit."}, {"q": "Output of print(10/4):", "a": ["2", "2.5", "2.0", "3"], "k": 1, "e": "/ always returns a float."}, {"q": "10 / 0 inside try is caught by:", "a": ["ValueError", "TypeError", "ZeroDivisionError", "NameError"], "k": 2, "e": "Dividing by zero raises ZeroDivisionError."}, {"q": "Output of print(2**3**2):", "a": ["64", "512", "36", "8"], "k": 1, "e": "** is right-associative: 2**(3**2) = 2**9 = 512."}, {"q": "Output of print(10 + 3*2**2 - 5/5):", "a": ["21.0", "21", "22.0", "16.0"], "k": 0, "e": "10 + 12 − 1.0 = 21.0."}, {"q": "a = 10; a += 5; a -= 3; print(a) gives:", "a": ["15", "12", "8", "13"], "k": 1, "e": "10 + 5 = 15, then 15 − 3 = 12."}, {"q": "The __init__ method is:", "a": ["A destructor", "A loop", "A constructor", "A comment"], "k": 2, "e": "It initialises an object’s attributes when created."}, {"q": "int(input()) is used to:", "a": ["Print an integer", "Convert input text to an integer", "Create a list", "Round a number"], "k": 1, "e": "input() returns a string, so it must be converted."}, {"q": "x = 7; print(\"Even\" if x%2==0 else \"Odd\") prints:", "a": ["Even", "Odd", "7", "Error"], "k": 1, "e": "7 % 2 is 1, so the else value is used."}, {"q": "number = 7; while number < 10: print(number); number += 1 prints:", "a": ["7 8 9", "7 8 9 10", "8 9 10", "10"], "k": 0, "e": "The loop stops when number becomes 10."}, {"q": "list(range(2, 11, 2)) gives:", "a": ["[2, 4, 6, 8]", "[2, 4, 6, 8, 10]", "[2, 3, …, 10]", "[4, 6, 8, 10]"], "k": 1, "e": "Start 2, stop 11 (excluded), step 2."}, {"q": "total = 0; for i in range(1, 6): total += i gives total =", "a": ["10", "15", "21", "5"], "k": 1, "e": "1+2+3+4+5 = 15."}, {"q": "def greet(name=\"Student\"): return \"Hello \" + name. greet() returns:", "a": ["Hello", "Hello Student", "Error", "Hello name"], "k": 1, "e": "The default value is used when no argument is passed."}, {"q": "random.randint(1, 10) returns:", "a": ["A float", "An integer from 1 to 10", "An integer from 0 to 9", "Always 10"], "k": 1, "e": "Both ends are included."}, {"q": "numbers = [1,2,3,4,5]; numbers[1:4] gives:", "a": ["[1, 2, 3, 4]", "[2, 3, 4, 5]", "[2, 3, 4]", "[1, 2, 3]"], "k": 2, "e": "Slicing excludes the stop index."}, {"q": "items = [\"a\",\"b\",\"a\"]; items.remove(\"a\"); print(items) gives:", "a": ["[\"b\"]", "[\"b\", \"a\"]", "[\"a\", \"b\"]", "[\"a\"]"], "k": 1, "e": "remove() deletes only the first match."}, {"q": "Which file mode overwrites existing content?", "a": ["r", "a", "w", "x"], "k": 2, "e": "\"w\" truncates the file; \"a\" appends."}], "3": [{"q": "Which is an ill-defined problem?", "a": ["Check if a number is even", "Sort a list", "Reduce poverty in Pakistan", "Find the GCD"], "k": 2, "e": "Its goal, inputs and outputs are vague."}, {"q": "Generate-and-test has two parts:", "a": ["Compiler and linker", "Generator and tester", "Stack and queue", "Input and loop"], "k": 1, "e": "It generates candidate solutions and tests each one."}, {"q": "The Halting Problem is:", "a": ["Solvable in O(n)", "Unsolvable", "In class P", "Tractable"], "k": 1, "e": "Alan Turing proved no algorithm can solve it for all programs."}, {"q": "The Traveling Salesman Problem is:", "a": ["In P", "NP-hard", "Unsolvable", "O(1)"], "k": 1, "e": "No efficient algorithm is known; routes grow factorially."}, {"q": "Class NP contains problems whose solutions can be:", "a": ["Verified quickly", "Never checked", "Found in O(1)", "Ignored"], "k": 0, "e": "NP means a given solution can be checked quickly."}, {"q": "NP-complete problems are:", "a": ["Only in P", "Both in NP and NP-hard", "Unsolvable", "Only NP-hard"], "k": 1, "e": "They are the hardest problems inside NP."}, {"q": "Big O notation describes:", "a": ["A lower bound", "An upper bound on growth", "Exact running time", "Memory only"], "k": 1, "e": "Big O gives the worst-case growth rate."}, {"q": "Time complexity of binary search:", "a": ["O(n)", "O(log n)", "O(n²)", "O(1)"], "k": 1, "e": "The search range halves each step."}, {"q": "Time complexity of bubble sort:", "a": ["O(n)", "O(log n)", "O(n²)", "O(1)"], "k": 2, "e": "Nested comparisons make it quadratic."}, {"q": "Time complexity of merge sort:", "a": ["O(n²)", "O(n)", "O(log n)", "O(n log n)"], "k": 3, "e": "Halving gives log n levels, each costing n."}, {"q": "Order from slowest to fastest growth:", "a": ["O(n²), O(n), O(log n), O(1)", "O(1), O(log n), O(n), O(n²)", "O(n), O(1), O(n²), O(log n)", "O(log n), O(1), O(n²), O(n)"], "k": 1, "e": "Constant < logarithmic < linear < quadratic."}, {"q": "A greedy algorithm:", "a": ["Always finds the optimum", "Makes locally best choices", "Stores subproblems", "Tries all paths"], "k": 1, "e": "Greedy picks the best option now and may miss the global optimum."}, {"q": "Dynamic programming:", "a": ["Stores subproblem results", "Never reuses results", "Tries random choices", "Only sorts"], "k": 0, "e": "Storing results avoids repeated work (e.g. Fibonacci)."}, {"q": "Backtracking:", "a": ["Always picks the largest item", "Goes back and tries another path when stuck", "Sorts the data", "Halves the data"], "k": 1, "e": "It abandons failing paths and tries alternatives."}, {"q": "After one bubble sort pass on [5, 3, 8, 4, 2]:", "a": ["[3, 5, 4, 2, 8]", "[2, 3, 4, 5, 8]", "[3, 5, 8, 4, 2]", "[2, 5, 3, 8, 4]"], "k": 0, "e": "Adjacent swaps move the largest value (8) to the end."}, {"q": "After one selection sort pass on [29, 10, 14, 37, 13]:", "a": ["[10, 29, 14, 37, 13]", "[13, 10, 14, 37, 29]", "[10, 14, 13, 29, 37]", "[29, 10, 14, 13, 37]"], "k": 0, "e": "The minimum (10) swaps with the first element."}, {"q": "Binary search on 1000 sorted items needs about how many comparisons?", "a": ["10", "100", "500", "1000"], "k": 0, "e": "log₂1000 ≈ 10."}, {"q": "BFS uses which data structure?", "a": ["Stack", "Queue", "Heap", "Array only"], "k": 1, "e": "BFS visits nodes level by level using a queue."}, {"q": "DFS uses which data structure?", "a": ["Queue", "Stack", "Heap", "Tree only"], "k": 1, "e": "DFS goes deep first using a stack."}]};
+for(const id in extra)bank[id].questions.push(...extra[id]);
+bank[4]={name:"Computational Structures",questions:[{"q": "Which data structure follows LIFO (last in, first out)?", "a": ["Queue", "List", "Stack", "Tree"], "k": 2, "e": "A stack adds and removes at the same end, so the last item added comes out first."}, {"q": "Which data structure follows FIFO (first in, first out)?", "a": ["Stack", "Queue", "Tree", "Graph"], "k": 1, "e": "A queue adds at the back and removes from the front."}, {"q": "Adding an item to a stack is called:", "a": ["Pop", "Dequeue", "Push", "Peek"], "k": 2, "e": "Push adds to the top; pop removes the top."}, {"q": "Removing an item from a queue is called:", "a": ["Enqueue", "Dequeue", "Push", "Insert"], "k": 1, "e": "Enqueue adds at the back; dequeue removes from the front."}, {"q": "Which list method adds an item at the end?", "a": ["insert()", "add()", "append()", "push()"], "k": 2, "e": "append() adds one item at the end of a Python list."}, {"q": "The index of the first item in a Python list is:", "a": ["1", "0", "-1", "Depends on the list"], "k": 1, "e": "Python indexing starts at 0."}, {"q": "list.remove(x) removes:", "a": ["All occurrences of x", "The first occurrence of x", "The item at index x", "The last item"], "k": 1, "e": "remove() deletes only the first matching value."}, {"q": "A pop operation on a stack removes:", "a": ["The bottom item", "The top item", "A random item", "The middle item"], "k": 1, "e": "Pop always removes the most recently added item."}, {"q": "The undo feature in an editor is best modelled by a:", "a": ["Queue", "Tree", "Stack", "Graph"], "k": 2, "e": "The latest action is undone first (LIFO)."}, {"q": "People waiting in a bank line are best modelled by a:", "a": ["Queue", "Stack", "Tree", "Graph"], "k": 0, "e": "The first person to arrive is served first (FIFO)."}, {"q": "The top node of a tree is called the:", "a": ["Leaf", "Root", "Edge", "Branch"], "k": 1, "e": "The root is the starting node with no parent."}, {"q": "A tree node with no children is a:", "a": ["Root", "Edge", "Leaf", "Vertex"], "k": 2, "e": "Leaf nodes sit at the ends of branches."}, {"q": "A computer’s folder structure is an example of a:", "a": ["Queue", "Stack", "Graph", "Tree"], "k": 3, "e": "Folders contain sub-folders in a hierarchy from one root."}, {"q": "Which statement about trees is true?", "a": ["They contain cycles", "They have no root", "They have no cycles", "They have many paths between two nodes"], "k": 2, "e": "A tree has one root, no cycles and exactly one path between any two nodes."}, {"q": "A social network of friends is best modelled by a:", "a": ["Stack", "Graph", "Queue", "List"], "k": 1, "e": "People are vertices and friendships are edges, with no hierarchy."}, {"q": "Which structure has no root or hierarchy?", "a": ["Tree", "Graph", "Stack", "Queue"], "k": 1, "e": "Graphs just connect vertices with edges."}, {"q": "The height of a tree is the:", "a": ["Number of leaves", "Number of nodes", "Longest path from root to the farthest leaf", "Number of roots"], "k": 2, "e": "Height measures the longest root-to-leaf path."}, {"q": "Pre-order traversal visits:", "a": ["Children first, then the root", "The root first", "Only the leaves", "Nodes in random order"], "k": 1, "e": "Pre-order = root, then children (useful for backing up)."}, {"q": "Which traversal suits deleting a tree safely?", "a": ["Pre-order", "Post-order", "Random order", "Level order only"], "k": 1, "e": "Post-order visits children before the parent."}, {"q": "The degree of a vertex is the:", "a": ["Number of edges connected to it", "Weight of its edge", "Height of the tree", "Number of graphs"], "k": 0, "e": "Degree counts edges touching the vertex."}, {"q": "In a weighted graph, each edge has:", "a": ["A direction only", "No value", "A value such as distance or cost", "A colour"], "k": 2, "e": "Weights represent distance, time or cost."}, {"q": "In a directed graph, edges:", "a": ["Have a direction", "Have no ends", "Must form a cycle", "Are always weighted"], "k": 0, "e": "Directed edges go one way, from one vertex to another."}, {"q": "In Python, queue.Queue().put(5) performs:", "a": ["Dequeue", "Enqueue", "Pop", "Peek"], "k": 1, "e": "put() adds an item to the back of the queue."}, {"q": "s = [1, 2, 3]; s.pop() returns:", "a": ["1", "2", "3", "None"], "k": 2, "e": "pop() removes and returns the last item, which is the stack top."}, {"q": "q = Queue(); q.put(1); q.put(2); q.get() returns:", "a": ["2", "1", "None", "3"], "k": 1, "e": "get() removes the front item, which was added first."}]};
+bank[5]={name:"Data Analytics",questions:[{"q": "Data analytics is:", "a": ["Storing data on a disk", "Examining data to find patterns and trends for decisions", "Designing databases", "Deleting old data"], "k": 1, "e": "Analytics turns data into useful information for decision making."}, {"q": "The mean of 50, 60, 70, 80, 90 is:", "a": ["60", "65", "70", "75"], "k": 2, "e": "Sum 350 ÷ 5 = 70."}, {"q": "The median of 3, 9, 5, 7, 1 is:", "a": ["3", "5", "7", "9"], "k": 1, "e": "Sorted: 1, 3, 5, 7, 9. The middle value is 5."}, {"q": "The median of 50, 60, 70, 80 is:", "a": ["60", "65", "70", "75"], "k": 1, "e": "Even count: average the two middle values (60 + 70) ÷ 2 = 65."}, {"q": "The mode of 2, 3, 3, 4, 5 is:", "a": ["2", "3", "4", "5"], "k": 1, "e": "Mode is the most frequent value."}, {"q": "Variance measures:", "a": ["The average", "The middle value", "The spread of data", "The most frequent value"], "k": 2, "e": "Variance shows how far values are from the mean."}, {"q": "Standard deviation is:", "a": ["The square of variance", "The square root of variance", "The mean of data", "The range"], "k": 1, "e": "SD = √variance, in the same unit as the data."}, {"q": "A higher standard deviation means the data is:", "a": ["More spread out", "Closer to the mean", "Always correct", "Smaller"], "k": 0, "e": "Large SD = values far from the mean."}, {"q": "The probability of getting heads on a fair coin is:", "a": ["1/2", "1/4", "1", "2"], "k": 0, "e": "One favourable outcome out of two."}, {"q": "Probability equals:", "a": ["Total ÷ favourable", "Favourable ÷ total outcomes", "Mean ÷ median", "Mode ÷ mean"], "k": 1, "e": "Probability = favourable outcomes ÷ total outcomes."}, {"q": "A survey collects data by:", "a": ["Watching people secretly", "Asking structured questions to a sample", "Changing a variable", "Deleting records"], "k": 1, "e": "Surveys use structured questions."}, {"q": "Watching behaviour in a natural setting is:", "a": ["Survey", "Observation", "Experiment", "Regression"], "k": 1, "e": "Observation records what happens naturally."}, {"q": "Changing a variable to see its effect is a(n):", "a": ["Survey", "Observation", "Experiment", "Clustering"], "k": 2, "e": "Experiments test cause and effect."}, {"q": "Data cleaning means:", "a": ["Fixing errors, missing values and duplicates", "Drawing charts", "Encrypting data", "Copying data"], "k": 0, "e": "Cleaning prepares reliable data."}, {"q": "Filling missing values with an estimate such as the average is:", "a": ["Flagging", "Imputation", "Removal", "Clustering"], "k": 1, "e": "Imputation replaces missing values with estimates."}, {"q": "In Y = β₀ + β₁X + ε, β₁ is the:", "a": ["Intercept", "Slope", "Error", "Mean"], "k": 1, "e": "β₁ is the change in Y for one unit change in X."}, {"q": "The intercept is the value of Y when:", "a": ["X = 1", "X = 0", "Y = 0 only", "X is maximum"], "k": 1, "e": "β₀ is Y when X is zero."}, {"q": "Earnings = 100 + 40 × Customers. For 22 customers earnings are:", "a": ["880", "980", "1,020", "1,120"], "k": 1, "e": "100 + 40 × 22 = 980."}, {"q": "Logistic regression predicts:", "a": ["A probability between 0 and 1", "Any real number", "The mean", "A chart"], "k": 0, "e": "It is used for yes/no outcomes like pass/fail."}, {"q": "In K-means, K is the number of:", "a": ["Clusters", "Data points", "Outliers", "Variables"], "k": 0, "e": "You choose K, the number of groups."}, {"q": "Clustering is used to:", "a": ["Delete data", "Group similar items", "Predict a number", "Encrypt data"], "k": 1, "e": "Clustering groups similar items."}, {"q": "Which chart is best to compare categories?", "a": ["Bar chart", "Line graph", "Scatterplot", "Histogram"], "k": 0, "e": "Bars compare values across categories."}, {"q": "Which chart shows trends over time?", "a": ["Pie chart", "Bar chart", "Line graph", "Boxplot"], "k": 2, "e": "Line graphs connect values over time."}, {"q": "Which chart shows the relationship between two variables?", "a": ["Bar chart", "Scatterplot", "Line graph", "Table"], "k": 1, "e": "Each point plots one X and Y pair."}, {"q": "A boxplot shows the:", "a": ["Median, quartiles and outliers", "Only the mean", "Trend over time", "Category totals"], "k": 0, "e": "Boxplots summarize spread and outliers."}]};
+bank[6]={name:"Cloud Computing and Blockchain",questions:[{"q": "Cloud computing means:", "a": ["Using servers and software over the internet, paying for what you use", "Using only local hardware", "Owning a data centre", "Offline computing"], "k": 0, "e": "Resources are rented on demand."}, {"q": "Virtualization means:", "a": ["Running many virtual machines on one physical machine", "Using VR headsets", "Buying more servers", "Deleting data"], "k": 0, "e": "It shares one physical server among virtual machines."}, {"q": "Elasticity means resources:", "a": ["Never change", "Scale up and down automatically with demand", "Are fixed forever", "Cost nothing"], "k": 1, "e": "Elastic systems grow and shrink automatically."}, {"q": "Scalability is the ability to:", "a": ["Add resources as demand grows", "Delete resources", "Stop servers", "Hide data"], "k": 0, "e": "Scalable systems can handle growth."}, {"q": "IaaS provides:", "a": ["Ready-made apps only", "Servers, storage and networking", "A programming language", "Antivirus"], "k": 1, "e": "Infrastructure as a Service rents infrastructure."}, {"q": "PaaS provides:", "a": ["A platform to build and deploy apps without managing hardware", "Only email", "Physical servers", "Free internet"], "k": 0, "e": "Developers focus on code, not hardware."}, {"q": "Which is an example of SaaS?", "a": ["Gmail", "Raw virtual server", "A router", "A compiler"], "k": 0, "e": "SaaS delivers ready-to-use software via the internet."}, {"q": "Heroku and Google App Engine are examples of:", "a": ["IaaS", "PaaS", "SaaS", "Edge computing"], "k": 1, "e": "They provide application platforms."}, {"q": "A public cloud is:", "a": ["Owned by one company only", "Shared by many organizations and run by a third party", "Offline", "Free for all"], "k": 1, "e": "Example: AWS."}, {"q": "A private cloud is:", "a": ["Used by one organization and more secure", "Shared by everyone", "Cheaper than public", "Always free"], "k": 0, "e": "Banks often use private clouds."}, {"q": "A hybrid cloud combines:", "a": ["Two public clouds", "Public and private clouds", "Two printers", "Cloud and paper"], "k": 1, "e": "Hybrid gives flexibility."}, {"q": "Multi-cloud means using:", "a": ["Multiple cloud providers", "One private server", "Only SaaS", "Offline backups"], "k": 0, "e": "For example AWS + Azure + Google Cloud."}, {"q": "Google Drive and Dropbox are examples of cloud:", "a": ["Storage", "Blockchain", "Gaming", "Firewalls"], "k": 0, "e": "They store files online."}, {"q": "Which protects data stored in the cloud?", "a": ["Encryption", "Spam", "Cookies", "Pop-ups"], "k": 0, "e": "Encryption keeps data unreadable to others."}, {"q": "Blockchain is a:", "a": ["Single database on one server", "Distributed digital ledger", "Programming language", "Type of virus"], "k": 1, "e": "Every node holds a copy of the ledger."}, {"q": "Immutability in blockchain means data:", "a": ["Can be edited freely", "Cannot be altered once added", "Is deleted daily", "Is private"], "k": 1, "e": "Records are permanent."}, {"q": "Consensus mechanisms are used so that:", "a": ["Nodes agree on the validity of transactions", "Data is deleted", "Passwords are reset", "Files are compressed"], "k": 0, "e": "The network must agree before adding a block."}, {"q": "A block contains:", "a": ["Hash, previous hash and transactions", "Only images", "Only passwords", "Only a date"], "k": 0, "e": "The previous hash links blocks into a chain."}, {"q": "In peer-to-peer networks:", "a": ["Every node acts as client and server", "There is one central server", "Nobody communicates", "Only servers talk"], "k": 0, "e": "P2P has no central server."}, {"q": "A smart contract is:", "a": ["A paper agreement", "Self-executing code that runs when conditions are met", "A bank account", "A virus"], "k": 1, "e": "Smart contracts automate agreements."}, {"q": "Bitcoin is an example of a:", "a": ["Cloud service", "Cryptocurrency built on blockchain", "Programming language", "Antivirus"], "k": 1, "e": "Bitcoin and Ethereum use blockchain."}, {"q": "Edge computing mainly reduces:", "a": ["Latency", "Storage", "Security", "Screen size"], "k": 0, "e": "Processing near the data source is faster."}, {"q": "AWS Lambda is an example of:", "a": ["Serverless computing", "Blockchain", "Quantum computing", "Virtual reality"], "k": 0, "e": "Serverless means no server management; you pay per use."}, {"q": "Qubits are used in:", "a": ["Quantum computing", "Cloud storage", "Blockchain", "5G"], "k": 0, "e": "Qubits can represent 0 and 1 at once."}, {"q": "Virtual Reality (VR) creates:", "a": ["A fully virtual world", "Digital overlays on the real world", "A faster network", "A database"], "k": 0, "e": "Augmented reality (AR) adds overlays to the real world."}]};
+Object.assign(bank,{"7":{"name":"Legal and Ethical Aspects","questions":[{"q":"Ethics in computing refers to:","a":["Computer hardware rules","Programming syntax","Moral principles that guide right and wrong use of technology","Laws passed by courts"],"k":2,"e":"Ethics are moral guidelines; laws are enforceable rules made by the state."},{"q":"Which statement correctly differentiates law from ethics?","a":["Laws are enforced by authorities; ethics are moral principles","Ethics are enforced by courts","They are exactly the same","Laws are personal opinions"],"k":0,"e":"Breaking a law has legal penalties, while unethical acts may not be illegal."},{"q":"Illegal activities carried out using computers, networks or the Internet are called:","a":["E-commerce","Debugging","Cybercrime","Networking"],"k":2,"e":"Examples include hacking, identity theft and online fraud."},{"q":"In Pakistan, cybercrime is mainly addressed by the:","a":["Copyright Act of the USA","GDPR","Prevention of Electronic Crimes Act (PECA) 2016","Companies Act only"],"k":2,"e":"PECA 2016 covers unauthorized access, cyberstalking, online fraud and related offences."},{"q":"Gaining unauthorized access to a computer system is called:","a":["Compiling","Browsing","Hacking","Streaming"],"k":2,"e":"It is illegal unless permission is given for security testing."},{"q":"A hacker who is authorized to test systems for weaknesses is called a:","a":["Spammer","Black hat hacker","Script kiddie","White hat hacker"],"k":3,"e":"White hat (ethical) hackers help organizations fix vulnerabilities."},{"q":"Stealing someone’s personal information to pretend to be them is:","a":["Data backup","Encryption","Phishing awareness","Identity theft"],"k":3,"e":"Identity theft is a serious cybercrime."},{"q":"Repeated harassment or threatening of a person online is called:","a":["Networking","Cyberbullying","Cloud computing","Debugging"],"k":1,"e":"Cyberbullying can cause serious harm and may be punishable by law."},{"q":"Presenting someone else’s work as your own is known as:","a":["Paraphrasing with credit","Peer review","Plagiarism","Citation"],"k":2,"e":"Plagiarism violates academic honesty and ethical standards."},{"q":"Software that is copyrighted and must be purchased before use is called:","a":["Open source software","Freeware","Public domain software","Proprietary software"],"k":3,"e":"Users must follow its license terms."},{"q":"Open source software means:","a":["It is always illegal","Its source code is available to view and modify under a license","It has no license","It can never be changed"],"k":1,"e":"Examples include Linux and Python."},{"q":"Using pirated (illegally copied) software is:","a":["Encouraged by developers","Required by law","Legal if it is cheap","Illegal and unethical"],"k":3,"e":"It violates copyright and license agreements."},{"q":"Digital footprint means:","a":["A website design","Traces of your online activity","Hardware size","A type of file"],"k":1,"e":"What you post and browse can be tracked and may remain online."},{"q":"Netiquette refers to:","a":["An antivirus","A programming method","Rules of polite and respectful behaviour online","A network cable standard"],"k":2,"e":"It covers respectful language and responsible communication."},{"q":"Which action is an example of protecting privacy online?","a":["Sharing passwords with friends","Posting your home address publicly","Using strong passwords and privacy settings","Clicking unknown links"],"k":2,"e":"Privacy settings control who can see your information."},{"q":"Phishing is an attempt to:","a":["Compress files","Repair a hard disk","Speed up the Internet","Trick users into revealing sensitive information"],"k":3,"e":"It uses fake emails or websites."},{"q":"Data privacy laws exist to:","a":["Increase Internet speed","Protect how personal data is collected, stored and used","Sell personal data","Block all websites"],"k":1,"e":"The EU’s GDPR is a well-known example."},{"q":"Which is an ethical issue related to AI?","a":["Faster processors","Larger monitors","Cheaper cables","Bias in decision-making"],"k":3,"e":"Fairness, transparency and accountability are key ethical principles."},{"q":"Spreading false information online is:","a":["A networking protocol","Unethical and may have legal consequences","Always allowed","A form of encryption"],"k":1,"e":"Misinformation can harm people and reputations."},{"q":"Which of these is a responsible digital behaviour?","a":["Copying content without permission","Hacking friends’ accounts","Sharing others’ private photos","Respecting others’ intellectual property"],"k":3,"e":"Responsible users follow laws and ethics."}]},"8":{"name":"Digital Literacy, Research and IP","questions":[{"q":"Digital literacy is the ability to:","a":["Repair hardware only","Write only code","Use digital technology effectively, safely and critically","Type very fast only"],"k":2,"e":"It includes finding, evaluating, creating and communicating information digitally."},{"q":"Which skill is part of digital literacy?","a":["Soldering","Evaluating online information for reliability","Building CPUs","Memorizing IP addresses"],"k":1,"e":"Critical evaluation helps avoid misinformation."},{"q":"The first step in the research process is usually to:","a":["Write the conclusion","Delete sources","Publish the paper","Identify a topic or research question"],"k":3,"e":"Research starts with a clear question or problem."},{"q":"A primary source is:","a":["An encyclopedia","Original first-hand evidence such as an interview or experiment","A textbook index","A summary of other people’s work"],"k":1,"e":"Secondary sources interpret or summarise primary sources."},{"q":"Which of these is a secondary source?","a":["A raw survey response","A lab notebook","A review article summarizing studies","An original diary"],"k":2,"e":"Secondary sources analyse or comment on primary information."},{"q":"Which criterion helps judge a web source’s reliability?","a":["Page loading music","Font size","Number of colours used","Authority of the author"],"k":3,"e":"Currency, relevance, authority, accuracy and purpose are common checks."},{"q":"A search operator that searches for an exact phrase uses:","a":["A slash","A hash symbol","Parentheses only","Quotation marks"],"k":3,"e":"Example: “digital literacy” returns pages with that exact phrase."},{"q":"Giving credit to the original author of ideas or words is called:","a":["Plagiarism","Piracy","Hacking","Citation"],"k":3,"e":"Citations (e.g., APA, MLA) allow readers to find the original source."},{"q":"Plagiarism can be avoided by:","a":["Copying and pasting text","Citing sources and paraphrasing properly","Changing only the title","Removing the author’s name"],"k":1,"e":"Always acknowledge the original source."},{"q":"Intellectual Property (IP) refers to:","a":["Creations of the mind that are legally protected","Physical property only","Computer parts","Internet speed"],"k":0,"e":"Examples are software, books, music, designs and inventions."},{"q":"Which type of IP protects creative works such as books, music and software code?","a":["Copyright","Patent","Trade secret","Trademark"],"k":0,"e":"Copyright protects the expression of original works."},{"q":"A patent protects:","a":["Inventions","Brand logos only","Passwords","Books only"],"k":0,"e":"It gives the inventor exclusive rights for a limited time."},{"q":"A trademark protects:","a":["Personal emails","Scientific discoveries","Brand names, logos and slogans","Software algorithms only"],"k":2,"e":"It identifies the source of goods or services."},{"q":"A trade secret is:","a":["A patent application","Confidential business information that gives a competitive advantage","A public document","A copyrighted book"],"k":1,"e":"An example is a secret recipe or formula kept confidential."},{"q":"Creative Commons licenses:","a":["Apply only to software","Remove all copyright","Are illegal","Let creators share work with defined permissions"],"k":3,"e":"They state how others may use, share or adapt the work."},{"q":"Work in the public domain:","a":["Is secret","Always needs payment","Is not protected by copyright and can be used freely","Belongs to one company"],"k":2,"e":"Copyright has expired or never applied."},{"q":"Fair use allows:","a":["Limited use of copyrighted material for purposes like education or criticism","Unlimited copying","Selling copies","Removing credits"],"k":0,"e":"It is limited and depends on purpose and amount used."},{"q":"Academic integrity means:","a":["Being honest in study and research","Buying essays","Copying friends’ homework","Changing results"],"k":0,"e":"It includes avoiding plagiarism and fabrication."},{"q":"Which is a good practice when using images found online?","a":["Assume all images are free","Remove the watermark","Claim them as your own","Check the license and give credit"],"k":3,"e":"Respect the creator’s rights."},{"q":"Search engines such as Google are used to:","a":["Find information on the Internet","Create networks","Compile programs","Store hardware"],"k":0,"e":"Effective keywords and filters improve search results."}]},"9":{"name":"Entrepreneurship in Digital Age","questions":[{"q":"An entrepreneur is a person who:","a":["Only sells old goods","Only works for a salary","Starts and runs a business, taking risks to create value","Only invests money"],"k":2,"e":"Entrepreneurs identify opportunities and take calculated risks."},{"q":"Digital entrepreneurship means:","a":["Selling only in physical shops","Starting businesses using the Internet and digital technologies","Avoiding technology","Working without customers"],"k":1,"e":"Examples: online stores, apps and freelancing."},{"q":"A startup is:","a":["A large old company","A bank","A government office","A newly established business, often based on an innovative idea"],"k":3,"e":"Startups often grow quickly using technology."},{"q":"The document that describes a business’s goals, strategy and finances is a:","a":["Compiler","Password","Business plan","Flowchart"],"k":2,"e":"It helps organize ideas and attract investors."},{"q":"A value proposition explains:","a":["The employees’ salaries","The cost of electricity","The company’s address","What benefit a product offers to customers"],"k":3,"e":"It answers why customers should choose your product."},{"q":"A Minimum Viable Product (MVP) is:","a":["A finished luxury product","A basic version of a product used to test an idea","A marketing poster","A tax form"],"k":1,"e":"It collects customer feedback with minimal cost."},{"q":"E-commerce means:","a":["Repairing networks","Buying and selling goods and services online","Making hardware","Writing programs"],"k":1,"e":"Examples include online marketplaces and mobile shopping apps."},{"q":"B2C stands for:","a":["Business to Computer","Business to Consumer","Bank to Cash","Buyer to Company"],"k":1,"e":"B2B means Business to Business."},{"q":"Freelancing is:","a":["A network protocol","A type of hardware","Working independently for different clients on projects","Working for one employer permanently"],"k":2,"e":"Online freelancing platforms connect skilled workers and clients."},{"q":"Crowdfunding means:","a":["Raising small amounts of money from many people online","Borrowing only from a bank","Printing money","Selling shares on a stock exchange only"],"k":0,"e":"Platforms let people fund ideas they believe in."},{"q":"Digital marketing is:","a":["Radio-only advertising","Door-to-door selling only","Promoting products using online channels such as social media and search engines","Printing leaflets only"],"k":2,"e":"It can reach large audiences at low cost."},{"q":"SEO stands for:","a":["System Error Output","Search Engine Optimization","Secure Email Operation","Software Engineering Outline"],"k":1,"e":"SEO improves the visibility of a website in search results."},{"q":"A SWOT analysis examines:","a":["Security, Workflow, Options and Time","Sales, Wages, Orders and Taxes","Strengths, Weaknesses, Opportunities and Threats","Software, Web, Output and Tools"],"k":2,"e":"It helps evaluate a business or idea."},{"q":"Profit is calculated as:","a":["Revenue minus total costs","Costs minus revenue","Revenue divided by costs","Revenue plus costs"],"k":0,"e":"If costs exceed revenue, the business makes a loss."},{"q":"Which is an example of a revenue model for a digital business?","a":["Subscription fees","Software bugs","Hardware wiring","Disk formatting"],"k":0,"e":"Other models include advertising, commissions and selling products."},{"q":"Innovation means:","a":["Stopping production","Copying exactly","Avoiding change","Introducing new or improved ideas, products or methods"],"k":3,"e":"Innovation solves problems in better ways."},{"q":"Which quality is most important for a successful entrepreneur?","a":["Avoiding planning","Ignoring customers","Creativity and willingness to take calculated risks","Fear of change"],"k":2,"e":"Adaptability and problem solving also matter."},{"q":"Scalability of a digital business means:","a":["It can grow to serve more customers without a large increase in cost","It cannot use the Internet","It avoids customers","It must stay small"],"k":0,"e":"Cloud services and online platforms help businesses scale."},{"q":"Understanding customer needs is important because:","a":["It helps create products people actually want","It removes competition","It increases costs","It is not related to business"],"k":0,"e":"Surveys and feedback reveal market gaps."},{"q":"Which digital tool is commonly used to accept online payments?","a":["Router","Payment gateway","Compiler","Firewall"],"k":1,"e":"Payment gateways process secure online transactions."}]},"12-1":{"name":"Computer Networks","questions":[{"q":"Which device has a unique MAC address and connects a computer to a network?","a":["Network Interface Card (NIC)","Router","Switch","Modem"],"k":0,"e":"Each NIC carries a unique address called the MAC address."},{"q":"A network that connects devices within a small area such as a school or office is a:","a":["LAN","MAN","Internet","WAN"],"k":0,"e":"A Local Area Network covers a small area and is usually owned by one organization."},{"q":"Which is the largest example of a WAN?","a":["A Bluetooth link","The Internet","A home Wi-Fi","A school lab"],"k":1,"e":"The Internet is the largest public WAN, connecting millions of devices worldwide."},{"q":"Which topology connects all devices to a single main cable?","a":["Ring","Star","Bus","Mesh"],"k":2,"e":"In bus topology all devices share one main cable, so a cable failure can stop the whole network."},{"q":"In which topology does failure of the central hub or switch stop the entire network?","a":["Mesh","Tree","Star","Bus"],"k":2,"e":"All star-topology devices pass data through the central hub or switch."},{"q":"Data moves in one direction around a circular path in which topology?","a":["Star","Bus","Ring","Tree"],"k":2,"e":"Ring topology passes data from device to device in one direction."},{"q":"Which topology is highly reliable because data can use multiple paths, but is very expensive?","a":["Mesh","Ring","Bus","Star"],"k":0,"e":"Mesh topology is fault-tolerant but needs many cables and complex installation."},{"q":"Tree topology combines the features of:","a":["Ring and mesh","Bus and ring","Star and mesh","Bus and star"],"k":3,"e":"Multiple star networks are connected to a central backbone, combining bus and star features."},{"q":"How many layers does the OSI model have?","a":["Five","Seven","Eight","Six"],"k":1,"e":"The OSI model has seven layers."},{"q":"Which OSI layer handles logical addressing (IP addresses) and routing?","a":["Transport layer","Session layer","Network layer","Data Link layer"],"k":2,"e":"The Network layer routes data across networks using IP addresses."},{"q":"Which OSI layer handles encryption, compression and format conversion?","a":["Application layer","Presentation layer","Physical layer","Session layer"],"k":1,"e":"The Presentation layer translates data into a format the application layer understands."},{"q":"Framing and error detection are functions of the:","a":["Application layer","Physical layer","Transport layer","Data Link layer"],"k":3,"e":"The Data Link layer ensures error-free transfer between directly connected nodes."},{"q":"Which OSI layer provides reliable, ordered delivery and segmentation of data?","a":["Physical layer","Session layer","Network layer","Transport layer"],"k":3,"e":"The Transport layer performs error recovery, flow control and segmentation."},{"q":"HTTPS protects data using:","a":["DNS","SSL/TLS encryption","FTP","Subnetting"],"k":1,"e":"HTTPS is the secure version of HTTP and uses SSL/TLS encryption."},{"q":"DNS is used to:","a":["Encrypt emails","Transfer files","Assign MAC addresses","Convert domain names into IP addresses"],"k":3,"e":"DNS works like a phonebook, translating website names into IP addresses."},{"q":"An IPv6 address is how many bits long?","a":["32","256","128","64"],"k":2,"e":"IPv6 has 8 groups of 16 bits, a total of 128 bits (IPv4 has 32 bits)."},{"q":"Subnetting means:","a":["Joining two networks","Encrypting a network","Hiding an IP address","Dividing a large network into smaller networks"],"k":3,"e":"Subnetting reduces traffic, improves performance and increases security."},{"q":"Network Address Translation (NAT) allows:","a":["Many devices to share one public IP address","Faster file transfer","Wireless signals to travel farther","Websites to use names"],"k":0,"e":"NAT is performed by routers and also hides private IP addresses."},{"q":"Which Wi-Fi security protocol is considered NOT secure?","a":["WPA2","WPA3","WEP","All are secure"],"k":2,"e":"Older protocols like WEP are not secure; WPA2 and WPA3 are recommended."},{"q":"The ping command is used to:","a":["Assign IP addresses","Encrypt data","Create subnets","Test network connectivity"],"k":3,"e":"Ping sends small packets and measures the response time of the destination."},{"q":"Which command displays network settings on a Windows computer?","a":["putty","telnet","ipconfig","ifconfig"],"k":2,"e":"ipconfig is used in Windows; ifconfig is used in Linux and macOS."},{"q":"Which remote-access method encrypts data for safety?","a":["FTP","Telnet","SSH","HTTP"],"k":2,"e":"Telnet sends data without encryption, while SSH is the secure method."},{"q":"The load balancing method that sends requests one by one is:","a":["Round Robin","Least Connection","IP Hash","Backup"],"k":0,"e":"Round Robin distributes requests to servers in turn."},{"q":"Network latency is measured in:","a":["Watts","Milliseconds","Pixels","Megabytes"],"k":1,"e":"Low latency (in milliseconds) means a faster response."},{"q":"The device that converts digital data for transmission to an ISP is the:","a":["Switch","NIC","Modem","Hub"],"k":2,"e":"A modem converts digital data to signals and converts incoming signals back."}]},"12-2":{"name":"Computational Thinking and Algorithms","questions":[{"q":"Computational thinking is mainly used to:","a":["Play computer games","Solve problems in a clear and logical way","Draw pictures","Write essays"],"k":1,"e":"It breaks problems into smaller parts and solves them step by step."},{"q":"Breaking a large problem into smaller, manageable parts is called:","a":["Decomposition","Evaluation","Compilation","Automation"],"k":0,"e":"Decomposition splits a complex problem into simpler sub-problems."},{"q":"What is an algorithm?","a":["A type of computer","A programming language","A step-by-step set of instructions to solve a problem","A data type"],"k":2,"e":"Algorithms are clear steps that humans or computers can follow."},{"q":"What is the first step in problem solving?","a":["Identifying the problem","Testing","Writing code","Evaluating the solution"],"k":0,"e":"The problem must be understood before it can be broken down and solved."},{"q":"Why do we evaluate a solution after finding it?","a":["To make it longer","To avoid testing","To delete the problem","To check it is correct and improve it"],"k":3,"e":"Evaluation finds mistakes and helps make the solution simpler or faster."},{"q":"Which of these is a proposition?","a":["Please sit down","x + 1","What time is it?","The sun rises in the east"],"k":3,"e":"A proposition is a statement that is either true or false; questions and commands are not."},{"q":"A compound proposition is formed by:","a":["One simple statement","Joining simple propositions with logical connectives","A question","A command"],"k":1,"e":"Connectives like AND, OR and NOT join simple propositions."},{"q":"P AND Q is true only when:","a":["P is true","Q is true","Both P and Q are true","Either is true"],"k":2,"e":"AND requires both statements to be true."},{"q":"P OR Q is false only when:","a":["Both are false","Both are true","P is true","Q is true"],"k":0,"e":"OR is true if at least one statement is true."},{"q":"The NOT connective:","a":["Checks equivalence","Always gives true","Reverses the truth value of a statement","Joins two statements"],"k":2,"e":"NOT A is true if A is false."},{"q":"A truth table for 3 propositions has how many rows?","a":["8","6","3","9"],"k":0,"e":"n propositions give 2ⁿ rows, so 2³ = 8."},{"q":"The main purpose of a truth table is to:","a":["Write programs","Draw networks","Show the truth values of an expression for all combinations","Store data"],"k":2,"e":"It lists all possible input combinations and the final result for each."},{"q":"Two logical expressions are equivalent if they:","a":["Have the same length","Have the same truth values in all cases","Use the same letters","Look the same"],"k":1,"e":"Equivalence is checked using truth tables."},{"q":"(A AND NOT B) OR (B AND NOT A) represents:","a":["NOR","XOR","AND","NOT"],"k":1,"e":"It is true when exactly one of A or B is true (exclusive OR)."},{"q":"A proposition is satisfiable if:","a":["It is a question","At least one combination of truth values makes it true","It is false in every case","It has no variables"],"k":1,"e":"If all combinations make it false, it is unsatisfiable."},{"q":"Which expression is unsatisfiable?","a":["P AND NOT P","NOT P","P OR Q","P AND Q"],"k":0,"e":"P cannot be both true and false at the same time."},{"q":"Predicate logic differs from propositional logic because it uses:","a":["Variables, predicates and quantifiers","Only true/false values","Only AND/OR","Flowcharts"],"k":0,"e":"It can describe properties of objects and relationships, so it is more expressive."},{"q":"“x is greater than 5” is an example of a:","a":["Truth table","Proposition","Predicate","Quantifier"],"k":2,"e":"Its truth depends on the value of the variable x."},{"q":"The universal quantifier is written as:","a":["¬","∧","∃","∀"],"k":3,"e":"∀ means “for all”, while ∃ means “there exists”."},{"q":"∃x, x is even means:","a":["All x are even","No x is even","At least one x is even","x is odd"],"k":2,"e":"The existential quantifier says a condition holds for at least one object."},{"q":"Given “All humans are mortal” and “Socrates is a human”, we can infer:","a":["Socrates is immortal","Socrates is mortal","All mortals are human","Nothing"],"k":1,"e":"Logical inference derives new facts from known facts."},{"q":"Deduction is reasoning that goes from:","a":["General facts to a specific conclusion","Code to output","Data to charts","Specific facts to random guesses"],"k":0,"e":"If the general rule and the premise are true, the conclusion is true."},{"q":"Which of the following is true about propositional logic?","a":["It deals with statements that are true or false","It can describe object properties","It is more powerful than predicate logic","It uses quantifiers"],"k":0,"e":"Propositional logic is easier but less flexible than predicate logic."}]},"12-3":{"name":"Object Oriented Programming Using Python","questions":[{"q":"OOP designs programs using:","a":["Only loops","Only functions","Only variables","Objects and classes"],"k":3,"e":"Object-Oriented Programming models real-world entities as objects created from classes."},{"q":"A class is best described as:","a":["An instance with values","A variable","A function","A blueprint or template for objects"],"k":3,"e":"An object is an instance of a class holding actual values."},{"q":"Which keyword is used to define a class in Python?","a":["class","def","function","object"],"k":0,"e":"Classes are defined with the class keyword."},{"q":"Which are benefits of OOP?","a":["More errors","Slower code only","Modularity, reusability and easier maintenance","No data hiding"],"k":2,"e":"Code is divided into modules, reused and easier to maintain."},{"q":"The __init__ method is called:","a":["When a class is deleted","When the program ends","Only by inheritance","When an object is created"],"k":3,"e":"It sets the initial attributes of a new object."},{"q":"In Python, self refers to:","a":["The file name","The current object","The parent class","The module"],"k":1,"e":"self is passed automatically to instance methods."},{"q":"Encapsulation means:","a":["Many forms of a method","Hiding code in a file","Copying classes","Bundling data and methods in a class and restricting direct access"],"k":3,"e":"A bank balance is hidden and changed only through deposit() and withdraw()."},{"q":"How is a protected member written in Python?","a":["self#name","self.__name","self.name","self._name"],"k":3,"e":"A single underscore is a convention signalling internal use."},{"q":"A private member in Python is written with:","a":["No underscore","One underscore","Two leading underscores","A hash"],"k":2,"e":"Double underscore triggers name mangling to prevent accidental access."},{"q":"Python makes private members harder to access using:","a":["Overloading","Name mangling","Compilation","Recursion"],"k":1,"e":"Python does not have strict private keywords; it relies on naming conventions and name mangling."},{"q":"By default, members of a Python class are:","a":["Private","Hidden","Protected","Public"],"k":3,"e":"All members are public unless prefixed with underscores."},{"q":"Inheritance allows a class to:","a":["Hide its data","Take properties and methods from another class","Delete methods","Create objects without a class"],"k":1,"e":"The subclass reuses and extends the parent class’s features."},{"q":"Which line correctly makes Dog a child of Animal?","a":["class Animal(Dog):","Dog.inherit(Animal)","class Dog = Animal","class Dog(Animal):"],"k":3,"e":"The parent class name is placed in parentheses."},{"q":"A child class providing its own version of a parent’s method is called:","a":["Decomposition","Overloading","Method overriding","Encapsulation"],"k":2,"e":"The super() function can call the parent’s version."},{"q":"class Child(Father, Mother) is an example of:","a":["Encapsulation","Multiple inheritance","Multilevel inheritance","Single inheritance"],"k":1,"e":"A child class inherits from more than one parent class."},{"q":"Grandparent → Parent → Child is called:","a":["Multiple inheritance","Multilevel inheritance","Single inheritance","Polymorphism"],"k":1,"e":"The grandchild gets methods from both its parent and grandparent."},{"q":"Polymorphism means:","a":["Many forms","Single object","Hidden data","One form"],"k":0,"e":"The same method can behave differently depending on the object."},{"q":"Python achieves compile-time-like polymorphism mainly using:","a":["True method overloading","Interfaces only","Default arguments and *args","Private variables"],"k":2,"e":"Python does not support signature-based overloading; it uses default and variable-length arguments."},{"q":"Runtime polymorphism in Python is achieved through:","a":["Method overriding","Looping","Name mangling","Method hiding"],"k":0,"e":"Python decides at runtime which version of the method to call."},{"q":"In the Animal/Dog example, my_dog.eat() works because:","a":["eat() is global","Dog defines eat()","eat() is private","Dog inherits eat() from Animal"],"k":3,"e":"Dog is a subclass of Animal, so it can use Animal’s methods."},{"q":"Which is NOT a core concept of OOP?","a":["Polymorphism","Encapsulation","Compilation","Inheritance"],"k":2,"e":"The core concepts are classes/objects, encapsulation, inheritance and polymorphism."}]},"12-4":{"name":"Graphical User Interface (GUI)","questions":[{"q":"Python’s built-in GUI toolkit is:","a":["Kivy","wxPython","PyQt","Tkinter"],"k":3,"e":"Tkinter comes pre-installed with Python."},{"q":"Which Tkinter call creates the main window?","a":["Tk()","Window()","Frame()","Label()"],"k":0,"e":"Tk() creates the main application window."},{"q":"What does mainloop() do?","a":["Creates a button","Closes the window","Saves data","Runs the GUI and waits for events"],"k":3,"e":"It keeps the window open and responding to user actions."},{"q":"Which widget is used to display text?","a":["Entry","Listbox","Label","Button"],"k":2,"e":"A Label displays text; an Entry takes input; a Button performs an action."},{"q":"Which widget takes text input from the user?","a":["Frame","Entry","Label","Canvas"],"k":1,"e":"Entry fields collect user input such as a username."},{"q":"A Frame is used to:","a":["Run SQL","Group and organize widgets in sections","Display images only","Close the window"],"k":1,"e":"Frames divide a window into smaller parts."},{"q":"Which layout method arranges widgets in rows and columns?","a":["place()","pack()","grid()","align()"],"k":2,"e":"grid() works like a table and suits forms."},{"q":"Which method positions widgets using exact coordinates?","a":["frame()","pack()","grid()","place()"],"k":3,"e":"place() allows careful, precise positioning."},{"q":"pack() places widgets:","a":["Only in a grid","Using coordinates","Randomly","In a simple vertical or horizontal order"],"k":3,"e":"pack() is easy and works well for small applications."},{"q":"Which option connects a button click to a function?","a":["command=","bind=","run=","event="],"k":0,"e":"Example: Button(window, command=check_login) — without parentheses."},{"q":"Event-driven programming means:","a":["Code runs only once","Code has no functions","The program responds to events such as clicks and key presses","Code runs without user input"],"k":2,"e":"A function runs only when its event occurs."},{"q":"Which method reads the text typed in an Entry widget?","a":["get()","input()","fetch()","read()"],"k":0,"e":"entry_user.get() returns the entered text."},{"q":"In the login form example, which module shows success or error pop-ups?","a":["os","sqlite3","messagebox","random"],"k":2,"e":"messagebox.showinfo() and showerror() display messages."},{"q":"An attribute that uniquely identifies each record is called an:","a":["Table","Identifier","Relationship","Entity"],"k":1,"e":"For example, a roll number can identify each student."},{"q":"A primary key is:","a":["A column name","A link to another table","A SQL command","A unique identifier for each record"],"k":3,"e":"A foreign key links one table to another by referring to a primary key."},{"q":"A foreign key:","a":["Is a type of widget","Links one table to another","Deletes records","Is always a number"],"k":1,"e":"It refers to the primary key of another table."},{"q":"SQL stands for:","a":["Structured Query Language","Standard Quick Language","Simple Query Language","Sequential Query Logic"],"k":0,"e":"SQL is used to create, read, update and delete data."},{"q":"Which Python library is built in and stores a database in a single file?","a":["MySQL","sqlite3","pandas","tkinter"],"k":1,"e":"sqlite3 is built into Python and suits small databases."},{"q":"Which object is used to execute SQL queries in Python?","a":["Label","Frame","Cursor","Socket"],"k":2,"e":"connection.cursor() creates the cursor object."},{"q":"Which method saves changes permanently to the database?","a":["commit()","close()","save()","execute()"],"k":0,"e":"Without commit(), changes (like a deletion) are not permanent."},{"q":"CRUD stands for:","a":["Create, Read, Update, Delete","Copy, Run, Upload, Delete","Connect, Read, Upload, Disconnect","Create, Remove, Use, Manage"],"k":0,"e":"These are the four basic database operations."},{"q":"Which SQL command performs the Read operation?","a":["UPDATE","DELETE","SELECT","INSERT"],"k":2,"e":"SELECT * FROM students; retrieves data."},{"q":"Which SQL command modifies an existing record?","a":["SELECT","CREATE","INSERT","UPDATE"],"k":3,"e":"UPDATE students SET Age = 21 WHERE ID = 1;"},{"q":"cursor.fetchall() returns:","a":["Nothing","A single number","A list of all rows from the query","The table name"],"k":2,"e":"The rows can be displayed using a for loop."}]},"12-5":{"name":"Code Testing and Debugging","questions":[{"q":"Why is testing essential for reliable applications?","a":["It removes the need for users","It helps detect and fix errors before release","It makes code shorter","It changes requirements"],"k":1,"e":"Testing checks that an application meets its requirements and prevents failures."},{"q":"An error caused by breaking the rules of the language, such as a missing colon, is a:","a":["Resource leak","Runtime error","Logic error","Syntax error"],"k":3,"e":"The program fails to run because the syntax is invalid."},{"q":"A program runs but gives a wrong result because of an incorrect formula. This is a:","a":["Syntax error","Runtime error","Logic error","Compile error"],"k":2,"e":"Logic errors produce incorrect results without stopping the program."},{"q":"Which error stops a program during execution, e.g. division by zero?","a":["Syntax error","Style error","Runtime error","Logic error"],"k":2,"e":"ZeroDivisionError is a runtime error."},{"q":"Unit testing focuses on:","a":["Network speed","The whole application","Individual parts or functions of a program","The user interface only"],"k":2,"e":"It catches errors early and makes debugging easier."},{"q":"Which Python module for unit testing is built in?","a":["unittest","numpy","pytest","matplotlib"],"k":0,"e":"unittest is built in; pytest is an external module."},{"q":"In pytest, test function names usually start with:","a":["run_","check_","test","unit_"],"k":2,"e":"Pytest automatically detects functions starting with “test”."},{"q":"Which statement is used in pytest to check an output?","a":["import","print","assert","return"],"k":2,"e":"Example: assert add(2, 3) == 5"},{"q":"A test case consists of:","a":["Only code","A flowchart","Only the output","Inputs, expected output and conditions"],"k":3,"e":"It defines specific inputs and the expected result of a function."},{"q":"A breakpoint is:","a":["A marker that pauses execution at a chosen line","A syntax error","A loop","A type of exception"],"k":0,"e":"IDEs such as PyCharm and VS Code set breakpoints with a click."},{"q":"Watch expressions are used to:","a":["Speed up the program","Write comments","Delete variables","Monitor values of variables while the program runs"],"k":3,"e":"They update automatically as values change."},{"q":"In step-by-step debugging, “Step Into”:","a":["Stops the program","Goes inside a function to see how it works","Deletes a breakpoint","Skips the function"],"k":1,"e":"Step Over executes the line without entering the function."},{"q":"“Continue” in a debugger:","a":["Goes inside a function","Restarts the program","Stops permanently","Runs until the next breakpoint"],"k":3,"e":"Execution proceeds until another breakpoint is reached."},{"q":"Which keywords are used for exception handling in Python?","a":["do-catch","try-except","handle-throw","try-catch"],"k":1,"e":"Python uses try and except blocks."},{"q":"The finally block is used to:","a":["Create exceptions","Run code such as closing a connection regardless of errors","Skip errors","Start a loop"],"k":1,"e":"In the database example, finally closes the connection."},{"q":"connection.rollback() is used to:","a":["Save data","Undo changes if an error occurs","Open a database","Close the program"],"k":1,"e":"It cancels changes after a database error."},{"q":"Handling multiple exception types in one try-except structure:","a":["Requires many programs","Is not possible in Python","Lets each exception type have a specific response","Stops the program"],"k":2,"e":"This improves program stability and error recovery."},{"q":"Profiling is:","a":["Measuring which parts of the code use more time or resources","Fixing syntax errors","Designing a GUI","Writing test cases"],"k":0,"e":"Profiling reports help find slow sections of code."},{"q":"Which Python modules are used for profiling and timing?","a":["tkinter and sqlite3","unittest and pytest","cProfile and timeit","os and sys"],"k":2,"e":"cProfile reports function times; timeit compares execution times."},{"q":"A part of a program that slows down overall execution is a:","a":["Test case","Syntax error","Watch","Performance bottleneck"],"k":3,"e":"Fixing bottlenecks improves speed and responsiveness."},{"q":"A nested loop of range(10000) inside range(10000) runs the inner statement:","a":["100,000,000 times","10,000 times","20,000 times","1,000,000 times"],"k":0,"e":"10000 × 10000 = 100,000,000 executions."},{"q":"In the book’s example, fast_sum() is faster than slow_sum() because:","a":["It has fewer comments","It uses a manual loop","It skips numbers","It uses Python’s optimised built-in sum()"],"k":3,"e":"slow_sum() adds numbers one by one using a loop and is the bottleneck."},{"q":"Optimization means:","a":["Removing comments","Making code run faster or use fewer resources","Deleting tests","Adding more errors"],"k":1,"e":"It improves efficiency after profiling identifies slow areas."}]},"12-6":{"name":"Data and Analysis","questions":[{"q":"Data science is mainly about:","a":["Only writing code","Creating websites","Designing hardware","Extracting useful information from data"],"k":3,"e":"It collects, analyses and uses data to support decisions."},{"q":"Data science is called interdisciplinary because it combines:","a":["Mathematics, statistics, computer science and domain knowledge","Only programming","Only business","Only statistics"],"k":0,"e":"Each field supports the others in data analysis."},{"q":"Data arranged in rows and columns is:","a":["Raw images","Random data","Structured data","Unstructured data"],"k":2,"e":"Mark sheets and databases are examples."},{"q":"An example of unstructured data is:","a":["Spreadsheet","Database table","Images and videos","Mark sheet"],"k":2,"e":"Emails, images, audio and video have no fixed format."},{"q":"Which is a data collection source?","a":["Only books","Only emails","Only printers","Surveys, interviews and sensors"],"k":3,"e":"Data can come from surveys, interviews, forms, sensors and online platforms."},{"q":"Machine learning allows systems to:","a":["Learn from data and improve performance","Only store data","Work without data","Replace databases"],"k":0,"e":"Systems improve from experience without explicit programming."},{"q":"Compared with traditional programming, machine learning:","a":["Uses fixed rules written by programmers","Never changes","Learns rules automatically from data","Needs no data"],"k":2,"e":"Traditional programming follows rules; ML learns patterns from data."},{"q":"Supervised learning uses:","a":["Unlabelled data","Labelled data","No data","Only rewards"],"k":1,"e":"Example: emails labelled as spam or not spam."},{"q":"Grouping similar data without labels (clustering) is:","a":["Reinforcement learning","Supervised learning","Unsupervised learning","Validation"],"k":2,"e":"Unsupervised learning finds hidden patterns without guidance."},{"q":"Learning by rewards and penalties is called:","a":["Supervised learning","Unsupervised learning","Feature engineering","Reinforcement learning"],"k":3,"e":"Examples include AlphaGo and a robot learning to navigate a maze."},{"q":"In predicting student marks, study hours is the:","a":["Target value","Feature","Error","Label only"],"k":1,"e":"Features are inputs; the target value (marks) is the output to predict."},{"q":"Feature engineering means:","a":["Deleting a model","Improving data by selecting, modifying and creating features","Drawing charts","Storing data"],"k":1,"e":"It includes cleaning and scaling data."},{"q":"A common train-test split is:","a":["80% training / 20% testing","50% / 50%","100% training","10% / 90%"],"k":0,"e":"Testing data checks performance on unseen data."},{"q":"Accuracy is calculated as:","a":["TP / (TP + FN)","TP / (TP + FP)","(TP + TN) / (TP + TN + FP + FN)","2 × P × R"],"k":2,"e":"It is the share of correct predictions out of all predictions."},{"q":"Precision is calculated as:","a":["TN / (TN + FP)","TP / (TP + FN)","TP / (TP + FP)","FP / (TP + FP)"],"k":2,"e":"Precision shows how many predicted positives are actually correct."},{"q":"Recall measures:","a":["Error rate","Predicted positives that are correct","Overall accuracy","Actual positives that are correctly identified"],"k":3,"e":"Recall = TP / (TP + FN)."},{"q":"If TP = 40 and FP = 10, precision is:","a":["1.0","0.8","0.5","0.9"],"k":1,"e":"40 ÷ (40 + 10) = 0.8."},{"q":"If TP = 40 and FN = 5, recall is approximately:","a":["0.80","0.8889","0.50","0.95"],"k":1,"e":"40 ÷ 45 ≈ 0.8889."},{"q":"With TP = 40, TN = 50, FP = 10, FN = 5, accuracy is approximately:","a":["85.7%","80%","90%","95%"],"k":0,"e":"(40 + 50) ÷ 105 ≈ 0.857."},{"q":"The F1-score is:","a":["The test split","The error rate","The average of TP and TN","A balance between precision and recall"],"k":3,"e":"It is useful when data is unbalanced."},{"q":"Validation helps to:","a":["Delete training data","Increase file size","Remove features","Detect overfitting and check performance on new data"],"k":3,"e":"Validation data is separate from training and testing data."},{"q":"Hyperparameter tuning is compared in the book to:","a":["Charging a battery","Cleaning a room","Painting a wall","Adjusting the volume of a speaker"],"k":3,"e":"The right setting gives clear, balanced results."},{"q":"Prediction differs from causation because prediction:","a":["Always proves cause and effect","Needs no data","Estimates what may happen from historical data","Explains why an event happens"],"k":2,"e":"Causation explains cause-and-effect relationships."},{"q":"Which tools are used for data analysis and machine learning?","a":["Excel, R, Python and Jupyter","VLC only","MS Word only","Paint and Notepad"],"k":0,"e":"Python offers libraries such as Pandas and NumPy."}]},"12-7":{"name":"Hypothesis Testing","questions":[{"q":"A hypothesis is:","a":["A testable assumption made before testing","A final result","A chart","A dataset"],"k":0,"e":"It predicts an outcome and must be clear and measurable."},{"q":"The null hypothesis (H₀) states that:","a":["There is no effect or no difference","There is an effect","The data is wrong","The sample is large"],"k":0,"e":"H₀ is the default assumption tested against the data."},{"q":"The alternative hypothesis (H₁ or Hₐ) states that:","a":["There is no difference","There is an effect or difference","The p-value is zero","The sample is biased"],"k":1,"e":"Testing often aims to find evidence supporting it."},{"q":"Research questions lead to:","a":["Errors","Random data","Hypotheses","Charts only"],"k":2,"e":"Hypotheses provide possible answers to the research question."},{"q":"Which is an example of a test statistic?","a":["Mode","Median","t-value","Mean"],"k":2,"e":"Examples include t, z, F and chi-square values."},{"q":"The t-value formula is:","a":["t = s₁² / s₂²","t = O − E","t = TP / FP","t = (x̄ − μ₀) / (s / √n)"],"k":3,"e":"It uses the sample mean, population mean, sample standard deviation and sample size."},{"q":"The critical region is the range of values in which:","a":["The mean is found","The null hypothesis is rejected","The data is deleted","The sample is taken"],"k":1,"e":"It is defined before testing and depends on the significance level."},{"q":"The significance level (α) is commonly:","a":["0.5","50","5","0.05"],"k":3,"e":"It defines how strict the test is and is chosen before analysis."},{"q":"A p-value measures:","a":["Variance only","The strength of evidence against the null hypothesis","Sample size","Mean of data"],"k":1,"e":"It is the probability of results at least as extreme if H₀ is true."},{"q":"If p-value < α, the decision is to:","a":["Reject H₀","Ignore the data","Accept H₀","Recalculate the mean"],"k":0,"e":"A small p-value suggests the result is unlikely to be due to chance."},{"q":"If p = 0.03 and α = 0.05, we:","a":["Fail to reject H₀","Reject the null hypothesis","Increase α","Stop the study"],"k":1,"e":"0.03 < 0.05, so there is statistical evidence against H₀."},{"q":"The first step in hypothesis testing is to:","a":["Calculate the p-value","State the null and alternative hypotheses","Draw a chart","Make a decision"],"k":1,"e":"Next come the significance level, data collection, test statistic, p-value and decision."},{"q":"In a study of whether a new method improves marks above 70, the null hypothesis is:","a":["μ > 70","μ < 70","μ = 70","μ = 100"],"k":2,"e":"H₀: the method does not improve marks (μ = 70)."},{"q":"The F-test is used to compare:","a":["Modes","Means","Variances","Medians"],"k":2,"e":"F = s₁² / s₂²; for variances 16 and 9, F ≈ 1.78."},{"q":"The chi-square test is used with:","a":["Categorical data","Only text files","Only continuous data","Only images"],"k":0,"e":"χ² = Σ (O − E)² / E compares observed and expected frequencies."},{"q":"For a sample of n = 10, the degrees of freedom for a t-test are:","a":["9","10","1","11"],"k":0,"e":"df = n − 1 = 9."},{"q":"Which chart is best for comparing groups or categories?","a":["Table of contents","Text","Bar chart","Pie chart only"],"k":2,"e":"Line graphs show trends; scatter plots show relationships; pie charts show proportions."},{"q":"A scatter plot is used to show:","a":["Trends in text","Server load","Relationship between two variables","Proportions only"],"k":2,"e":"Visuals help link results with hypotheses."},{"q":"A health study that includes only young adults has:","a":["Confirmation bias","Sampling bias","No bias","Gender bias"],"k":1,"e":"Results will not represent older people."},{"q":"A researcher who focuses only on data supporting their belief shows:","a":["Survey bias","Confirmation bias","Geographical bias","Random sampling"],"k":1,"e":"Contradictory results are ignored, which is unethical."},{"q":"Responsible communication of findings requires:","a":["Presenting results honestly and stating limitations","Using misleading visuals","Hiding limitations","Selective reporting"],"k":0,"e":"Truthful reporting strengthens credibility."},{"q":"Conclusions in a study should be:","a":["Based on personal opinion","Linked directly to the original hypotheses and supported by data","Unrelated to the test","Written before testing"],"k":1,"e":"This ensures logical consistency in the study."}]},"12-8":{"name":"Applications of Computer Science","questions":[{"q":"Artificial Intelligence (AI) is best described as:","a":["Enabling machines to perform tasks that normally need human intelligence","Storing files online","Connecting devices to the Internet","A social media algorithm"],"k":0,"e":"AI analyses data, recognises patterns and makes decisions."},{"q":"AI systems improve through:","a":["Hardware upgrades only","Machine learning on large sets of data","Manual typing only","Random guessing"],"k":1,"e":"The more data processed, the more accurate the results."},{"q":"Which technologies help AI simulate how the human brain processes information?","a":["FTP and DNS","SQL and Excel","Neural Networks and NLP","HTML and CSS"],"k":2,"e":"Neural Networks (NN) and Natural Language Processing (NLP) are used."},{"q":"Siri, Alexa and Google Assistant are examples of:","a":["Firewalls","Blockchain","Voice assistants","Cloud storage"],"k":2,"e":"They understand spoken commands and respond."},{"q":"Which AI application suggests videos or products based on user preferences?","a":["Modems","Compilers","Firewalls","Recommendation systems"],"k":3,"e":"YouTube, Daraz and Amazon use them."},{"q":"Which is a challenge of AI mentioned in the book?","a":["Faster processing","Lower cost","Data privacy, job displacement and bias","More colours"],"k":2,"e":"Ethical issues arise when AI decisions affect people’s lives."},{"q":"The Internet of Things (IoT) refers to:","a":["A type of virus","A programming language","A network of physical devices connected via the Internet that collect, share and act on data","A single large computer"],"k":2,"e":"Smart watches, lights and soil sensors are examples."},{"q":"IoT works through three main functions:","a":["Typing, printing and saving","Encryption, hashing and backup","Data collection, communication and automation","Coding, testing and debugging"],"k":2,"e":"Sensors collect data, which is sent to the cloud and may trigger actions."},{"q":"Which wireless technologies are used by IoT devices?","a":["Wi-Fi, Bluetooth, cellular networks","Only cables","Only USB","Only infrared TV remotes"],"k":0,"e":"Devices communicate to exchange information automatically."},{"q":"In agriculture, IoT sensors can measure:","a":["Programming errors","Soil moisture, temperature and weather patterns","Only stock prices","Bank balances"],"k":1,"e":"This helps optimise irrigation and increase yield."},{"q":"Cloud computing lets users:","a":["Use only local hardware","Avoid the Internet","Work offline only","Store and process data on remote servers via the Internet"],"k":3,"e":"Saving a document on Google Drive is cloud computing."},{"q":"Which are advantages of cloud computing?","a":["Higher hardware cost","Limited access","Scalability, accessibility and cost-effectiveness","Fixed storage"],"k":2,"e":"Users usually pay only for what they use (pay-as-you-go)."},{"q":"AWS and Microsoft Azure are examples of:","a":["Programming languages","IoT sensors","Cloud computing platforms","Blockchain coins"],"k":2,"e":"They offer web hosting, storage and application development."},{"q":"Blockchain stores data in:","a":["Linked blocks shared across many computers","A paper register","One hard disk","A single central server"],"k":0,"e":"Each block links to the previous one, making the chain hard to change."},{"q":"Bitcoin is an example of blockchain used in:","a":["Weather forecasting","Printing","Finance (cryptocurrency)","Image editing"],"k":2,"e":"Blockchain is also used in supply chains and tamper-proof record storage."},{"q":"Which group designs and programs AI models?","a":["Developers","Governments only","Communities only","Printers"],"k":0,"e":"Users, governments and communities are other stakeholders."},{"q":"Which are ethical principles in AI?","a":["Profit only","Fairness, accountability, transparency and safety","Secrecy","Speed, size, colour and cost"],"k":1,"e":"They ensure AI remains a tool for human benefit."},{"q":"A hiring AI trained mostly on past records of male candidates may show:","a":["No bias","Better fairness","Faster results","Gender bias"],"k":3,"e":"Developers must review datasets to avoid unfair outcomes."},{"q":"The General Data Protection Regulation (GDPR) is a framework of the:","a":["United States only","Pakistan only","Asian Union","European Union"],"k":3,"e":"It enforces strict rules on data privacy and user rights."},{"q":"A smart irrigation system might combine:","a":["Only paper","IoT sensors, AI prediction and cloud storage","A word processor","Only a printer"],"k":1,"e":"IoT measures moisture, AI predicts water needs, cloud stores the data."},{"q":"Responsible innovation means:","a":["Ignoring ethics","Avoiding all technology","Focusing on human welfare and long-term social impact","Focusing only on financial gains"],"k":2,"e":"Technology should benefit communities equitably."},{"q":"Responsible technology needs collaboration among:","a":["Legal experts, sociologists and ethicists","No one","Only advertisers","Only programmers"],"k":0,"e":"This helps balance protection and innovation."},{"q":"Cultural awareness in AI design ensures:","a":["Larger databases","Faster algorithms","Respect for local values, languages and norms","Reduced data"],"k":2,"e":"Language models should include diverse languages and dialects."}]},"12-9":{"name":"Cybersecurity and Safe Digital Collaboration","questions":[{"q":"A strong password should contain:","a":["Only your name","A combination of letters, numbers and symbols","Only numbers","Your birthday"],"k":1,"e":"Use unique passwords for different accounts and avoid personal details."},{"q":"Online safety means:","a":["Sharing everything online","Using public Wi-Fi for banking","Protecting yourself and your information while using the Internet","Avoiding computers"],"k":2,"e":"It includes being careful what you share, where you click and how you store data."},{"q":"Software updates are important because they:","a":["Remove the Internet","Slow the system","Close security gaps that hackers might exploit","Delete files"],"k":2,"e":"Ignoring updates can lead to crashes or data theft."},{"q":"The main danger of downloading unknown software is:","a":["Extra storage","Malware infection","Free rewards","Faster browsing"],"k":1,"e":"Check sources before downloading and use antivirus tools."},{"q":"A privacy policy explains:","a":["How a website or app collects, uses, stores and shares your data","How to build a network","How a program is coded","How to play games"],"k":0,"e":"Read it before creating an account."},{"q":"Two-Factor Authentication (2FA) requires:","a":["Only a username","Two forms of verification, such as a password and a code","No password","Two passwords only"],"k":1,"e":"The extra step makes it much harder for hackers to break in."},{"q":"Biometric verification uses:","a":["Long passwords","Fingerprints, face scans or voice patterns","Emails","Usernames"],"k":1,"e":"Biometrics add strong layers of security."},{"q":"Which cyber threat tricks users into giving passwords through fake emails or websites?","a":["Backup","Antivirus","Encryption","Phishing"],"k":3,"e":"Phishing is a form of social engineering."},{"q":"Ransomware:","a":["Spreads only by email","Speeds up the computer","Locks data and demands payment to unlock it","Removes viruses"],"k":2,"e":"It is a type of malware."},{"q":"Spyware:","a":["Scans for viruses","Blocks ads","Secretly collects user information","Protects data"],"k":2,"e":"It runs hidden on a device."},{"q":"A DDoS attack:","a":["Encrypts files","Overloads websites so they crash","Installs updates","Steals only passwords"],"k":1,"e":"Distributed Denial of Service attacks flood servers with traffic."},{"q":"A firewall:","a":["Slows the Internet","Plays media","Deletes files","Acts as a barrier blocking harmful traffic"],"k":3,"e":"It monitors and controls incoming and outgoing network traffic."},{"q":"An Intrusion Detection System (IDS):","a":["Replaces antivirus","Installs software","Monitors networks for suspicious activity and alerts users","Encrypts all files"],"k":2,"e":"Early detection prevents major losses."},{"q":"Antivirus software:","a":["Stores data","Draws charts","Scans files and removes viruses or malware","Creates viruses"],"k":2,"e":"It detects, blocks and removes harmful software."},{"q":"Encryption converts:","a":["Data into paper","Readable data into coded text using a key","Coded text into readable data","Files into images"],"k":1,"e":"Decryption converts it back; together they form cryptography."},{"q":"Which protocol/feature keeps data safe during transmission over the web?","a":["HTTP only","HTTPS","FTP only","Telnet"],"k":1,"e":"Encrypted connections like HTTPS protect information in transit."},{"q":"When sharing a Google Doc that others only need to read, set the permission to:","a":["Owner","View only","Delete","Edit"],"k":1,"e":"This protects the document from unwanted changes."},{"q":"Digital etiquette means:","a":["Sending spam","Sharing private information","Communicating politely, respectfully and clearly online","Using rude language online"],"k":2,"e":"Respect opinions and avoid unrelated messages in academic chats."},{"q":"Equity in computing means:","a":["Technology is free","Everyone, regardless of ability or background, can access digital resources","Only some people can use technology","Only experts can use apps"],"k":1,"e":"Inclusive apps may include screen readers and subtitles."},{"q":"Which feature makes an app more inclusive for visually impaired users?","a":["Bright colours only","Smaller text","Shorter passwords","Screen readers"],"k":3,"e":"Subtitles and multiple languages also help diverse users."},{"q":"Effective online collaboration includes:","a":["No planning","Assigning clear roles, managing tasks and setting team goals","Avoiding communication","Hiding progress"],"k":1,"e":"Clear roles and shared goals make teamwork efficient."},{"q":"Which platforms are commonly used for real-time collaboration?","a":["VLC and Calculator","Paint and Notepad","Google Workspace, Microsoft Teams and Zoom","Notepad only"],"k":2,"e":"They allow shared documents, chat and meetings."},{"q":"Digital entrepreneurship uses which kind of platforms?","a":["Social media, e-commerce websites and freelancing platforms","Only physical shops","Only TV","Only newspapers"],"k":0,"e":"These help reach customers globally at low cost."},{"q":"The main law dealing with cybercrime in Pakistan is:","a":["HIPAA","GDPR","CCPA","PECA 2016"],"k":3,"e":"The Prevention of Electronic Crimes Act covers hacking, identity theft and online fraud."},{"q":"Improper disposal of e-waste:","a":["Has no effect","Saves energy","Harms the environment and human health","Improves air"],"k":2,"e":"Sustainable computing includes recycling, reusing and reducing devices."},{"q":"Public Wi-Fi should be avoided for:","a":["Watching a video","Playing offline games","Online banking or sensitive work","Reading news"],"k":2,"e":"Public networks may not be secure."}]}});
+const plan={11:[[1,"Software Development"],[2,"Python Programming"],[3,"Algorithms"],[4,"Computational Structures"],[5,"Data Analytics"],[6,"Cloud Computing and Blockchain"],[7,"Legal and Ethical Aspects"],[8,"Digital Literacy, Research and IP"],[9,"Entrepreneurship in Digital Age"]],12:[[1,"Computer Networks"],[2,"Computational Thinking and Algorithms"],[3,"Object Oriented Programming Using Python"],[4,"Graphical User Interface (GUI)"],[5,"Code Testing and Debugging"],[6,"Data and Analysis"],[7,"Hypothesis Testing"],[8,"Applications of Computer Science"],[9,"Cybersecurity and Safe Digital Collaboration"]]};
+</script>
+<script>
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={
+ get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+ del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+const ICON={
+ bolt:{f:1,d:"M13 2 4 14h7l-1 8 9-12h-7z"},
+ flame:{f:1,d:"M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1.5-.5-2.500-1-3.500 3 1.500 5 4.500 5 7.500a7 7 0 0 1-14 0c0-6 5-8 7-13z"},
+ star:{f:1,d:"M12 2l3 6.500 7 .9-5.200 4.800 1.400 7L12 17.800 5.800 21.200l1.400-7L2 9.400l7-.9z"},
+ crown:{f:1,d:"M3 8l4 4 5-7 5 7 4-4-2 11H5z"},
+ check:{d:"M5 12.500l4.500 4.500L19 7"},
+ x:{d:"M6 6l12 12M18 6 6 18"},
+ close:{d:"M6 6l12 12M18 6 6 18"},
+ back:{d:"M15 5l-7 7 7 7"},
+ play:{f:1,d:"M8 5v14l11-7z"},
+ chev:{d:"M9 5l7 7-7 7"},
+ book:{d:"M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4"},
+ trophy:{d:"M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M10 18h4"},
+ sound:{d:"M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"},
+ mute:{d:"M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"},
+ skip:{d:"M5 5l9 7-9 7zM17 5v14"}
+};
+function ic(n,c){const o=ICON[n];return `<svg class="ic ${c||""}" viewBox="0 0 24 24" aria-hidden="true" ${o.f?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"'}><path d="${o.d}"/></svg>`}
+function hydrateIcons(root){(root||document).querySelectorAll("[data-ic]").forEach(e=>{e.innerHTML=ic(e.dataset.ic)})}
+hydrateIcons();
+
+/* ================= state ================= */
+const MK="_m", GOAL=20;
+let cls=store.get("cls",11)===12?12:11;
+let chapterId=null,srcId=null,position=0,answers=[],startedAt=0,timerHandle=null;
+let combo=0,runBest=0,runXP=0,gains=[],view="home",filter="all";
+const UX0={xp:0,streakDays:0,lastDay:"",today:"",todayCount:0,total:0,bestCombo:0,last:""};
+let ux=Object.assign({},UX0,store.get("ux",{}));
+const saveUx=()=>store.set("ux",ux);
+const sound=false;
+const dayStr=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function touchDay(){
+ const t=dayStr();
+ if(ux.lastDay!==t){const y=new Date();y.setDate(y.getDate()-1);ux.streakDays=ux.lastDay===dayStr(y)?ux.streakDays+1:1;ux.lastDay=t}
+ if(ux.today!==t){ux.today=t;ux.todayCount=0}
+}
+function streakNow(){const t=dayStr(),y=new Date();y.setDate(y.getDate()-1);return(ux.lastDay===t||ux.lastDay===dayStr(y))?ux.streakDays:0}
+const lvl=xp=>{let l=1;while(xp>=50*l*l)l++;return l};
+const xpBase=l=>50*(l-1)*(l-1), xpNext=l=>50*l*l;
+
+/* progress (same storage keys as before, so existing progress is kept) */
+const progKey=id=>"prog"+id;
+const loadProg=id=>store.get(progKey(id),null);
+const clearProg=id=>store.del(progKey(id));
+function saveProg(){if(!chapterId||chapterId===MK||!startedAt)return;store.set(progKey(chapterId),{position,answers,elapsed:Math.floor((Date.now()-startedAt)/1000)})}
+const best=id=>Number(store.get("best"+id,0))||0;
+const saveBest=(id,p)=>store.set("best"+id,p);
+const cur=()=>bank[chapterId];
+const chNum=id=>String(id).split("-").pop();
+const classOf=id=>String(id).indexOf("-")>-1?12:11;
+
+/* ================= sound, haptics, confetti ================= */
+let AC=null;
+function beep(freq,start,dur,type,vol){
+ if(!sound)return;
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+start;
+  o.type=type||"sine";o.frequency.value=freq;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.05)}catch(e){}
+}
+const SFX={
+ ok(c){const b=520+Math.min(c,8)*45;beep(b,0,.12,"triangle");beep(b*1.5,.09,.2,"triangle")},
+ bad(){beep(190,0,.22,"sawtooth",.09);beep(140,.12,.26,"sawtooth",.07)},
+ level(){[523,659,784,1046].forEach((f,i)=>beep(f,i*.09,.22,"triangle"))},
+ win(){[523,659,784,1046,1318].forEach((f,i)=>beep(f,i*.08,.25,"triangle"))}
+};
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+const fx=$("fx"),fc=fx.getContext("2d");let parts=[],raf=0;
+function sizeFx(){fx.width=innerWidth;fx.height=innerHeight}
+addEventListener("resize",sizeFx);sizeFx();
+function burst(n,x,y){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const cols=["#3d85ff","#8fb8ff","#1e3f8a","#b5d0ff","#2d6fe8"];
+ x=x==null?innerWidth/2:x;y=y==null?innerHeight*.38:y;
+ for(let i=0;i<(n||80);i++)parts.push({x,y,vx:(Math.random()-.5)*13,vy:Math.random()*-13-3,w:6+Math.random()*7,h:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],t:0});
+ if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+ fc.clearRect(0,0,fx.width,fx.height);
+ parts=parts.filter(p=>p.t<150&&p.y<fx.height+30);
+ parts.forEach(p=>{p.t++;p.vy+=.38;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.globalAlpha=Math.min(1,(150-p.t)/40);fc.fillStyle=p.c;fc.fillRect(-p.w/2,-p.h/2,p.w,p.h);fc.restore()});
+ raf=parts.length?requestAnimationFrame(tick):0;
+ if(!raf)fc.clearRect(0,0,fx.width,fx.height);
+}
+let toastT=0;
+function toast(msg,icon,red){
+ const t=$("toast");t.className="toast"+(red?" red":"");t.innerHTML=(icon?ic(icon):"")+"<span>"+esc(msg)+"</span>";
+ requestAnimationFrame(()=>t.classList.add("show"));clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2200);
+}
+function popXP(txt,el){
+ const r=el.getBoundingClientRect(),s=document.createElement("div");
+ s.className="xp-pop";s.textContent=txt;s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2)+"px";
+ document.body.appendChild(s);setTimeout(()=>s.remove(),950);
+}
+function animateNum(el,to,suffix,ms){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suffix;if(k<1)requestAnimationFrame(f)})(t0)}
+const fmtTime=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+
+/* ================= router ================= */
+function go(v){
+ view=v;
+ ["home","ranks","quiz","result"].forEach(n=>$("v-"+n).classList.toggle("on",n===v));
+ $("topbar").style.display=(v==="home"||v==="ranks")?"block":"none";
+ $("nav").classList.toggle("on",v==="home"||v==="ranks");
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v));
+ if(v!=="quiz"){$("sheet").classList.remove("show");document.body.classList.remove("has-sheet")}
+ if(v==="home")renderHome();
+ if(v==="ranks")loadBoard();
+ window.scrollTo(0,0);
+}
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+$("chip").addEventListener("click",()=>{if(!player)showJoin();else $("nameModal").classList.add("show")});
+$("nameOk").addEventListener("click",()=>$("nameModal").classList.remove("show"));
+$("nameModal").addEventListener("click",e=>{if(e.target===$("nameModal"))$("nameModal").classList.remove("show")});
+/* delete my data */
+$("delOpen").addEventListener("click",()=>{
+ if(!player)return;
+ $("nameModal").classList.remove("show");
+ $("delExact").textContent=player.name;$("delInput").value="";$("delErr").style.display="none";
+ $("delConfirm").disabled=true;$("delConfirm").textContent="Delete forever";
+ $("delModal").classList.add("show");setTimeout(()=>$("delInput").focus(),50)});
+$("delInput").addEventListener("input",()=>{$("delConfirm").disabled=!player||$("delInput").value.trim()!==player.name});
+$("delCancel").addEventListener("click",()=>$("delModal").classList.remove("show"));
+$("delModal").addEventListener("click",e=>{if(e.target===$("delModal"))$("delModal").classList.remove("show")});
+$("delForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!player||$("delInput").value.trim()!==player.name)return;
+ const btn=$("delConfirm"),err=$("delErr");btn.disabled=true;btn.textContent="Deleting…";err.style.display="none";
+ try{
+  const res=await rpc("delete_player",{p_name:player.name,p_pin:player.pin});
+  if(res&&res.ok===false)throw new Error(res.error||"Could not delete");
+  player=null;pending=[];lastRows=null;savePlayer();savePending();
+  $("delModal").classList.remove("show");
+  renderHome();updateHero();if(view==="ranks")loadBoard();
+  toast("Your data was deleted","check");
+ }catch(ex){err.textContent="Could not delete right now. Check your internet and try again.";err.style.display="block";btn.disabled=false;btn.textContent="Delete forever"}
+});
+
+/* ================= home ================= */
+function chapterListFor(c){return plan[c].map(([n,t])=>{const id=c===11?String(n):c+"-"+n;return{id,n,t,count:bank[id]?bank[id].questions.length:0}})}
+function updateHero(){
+ const total=totalMcqs(),mine=lastRows&&player?lastRows.find(isMe):null;
+ const done=mine?Number(mine.done):0,corr=mine?Number(mine.correct):0;
+ $("stRank").textContent=mine&&done>0?"#"+mine.pos:"–";
+ {const rk=mine&&done>0?Number(mine.pos):0;$("stRank").className=rk>=1&&rk<=3?"rank-"+rk:""}
+ $("stDone").textContent=done+"/"+total;
+ $("stAcc").textContent=corr+"/"+done;
+ $("stAccPct").textContent=(done?Math.round(corr/done*100):0)+"% accuracy";
+}
+function renderHome(){
+ $("hello").textContent=player?"Hi, "+player.name:"Welcome";
+ $("chipName").textContent=player?player.name:"Guest";
+
+ $("chipAv").textContent=player?player.name.trim().charAt(0).toUpperCase():"?";
+
+ const last=ux.last,p=last&&last!==MK&&bank[last]?loadProg(last):null,c=$("cont");
+ if(p&&Array.isArray(p.answers)&&p.answers.some(a=>a!==null)){
+  c.classList.add("on");
+  $("contName").textContent="Ch "+chNum(last)+" · "+bank[last].name;
+  $("contBar").style.width=Math.round(p.answers.filter(a=>a!==null).length/bank[last].questions.length*100)+"%";
+  c.onclick=()=>startChapter(last);
+ }else c.classList.remove("on");
+
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",Number(b.dataset.c)===cls));
+ const list=chapterListFor(cls),mastered=list.filter(x=>best(x.id)>=80).length;
+ $("classSum").textContent=mastered+" of "+list.length+" chapters mastered";
+ $("classBar").style.width=Math.round(list.reduce((s,x)=>s+best(x.id),0)/(list.length*100)*100)+"%";
+ const L2=$("chapterList");L2.innerHTML="";
+ list.forEach((x,i)=>{
+  const b=best(x.id),pr=x.count?loadProg(x.id):null,inProg=pr&&Array.isArray(pr.answers)&&pr.answers.some(a=>a!==null);
+  const btn=document.createElement("button");btn.type="button";btn.className="ch"+(b>=80?" mastered":"");btn.style.setProperty("--i",i);
+  if(!x.count){btn.disabled=true;btn.style.opacity=".55"}
+  btn.innerHTML=`<span class="ch-n">${b>=80?ic("star"):String(x.n).padStart(2,"0")}</span>
+   <span class="ch-body"><div class="ch-t">${esc(x.t)}</div><div class="ch-d">${x.count?x.count+" questions":"Coming soon"}</div><div class="mini"><i style="width:${b}%"></i></div></span>
+   ${inProg?`<span class="pill go">Resume · Q${pr.position+1}</span>`:b?`<span class="pill">Best ${b}%</span>`:`<span class="pill">Start</span>`}`;
+  if(x.count)btn.addEventListener("click",()=>startChapter(x.id));
+  L2.appendChild(btn);
+ });
+
+ updateHero();if(player)loadBoard();
+}
+document.querySelectorAll("#seg button").forEach(b=>b.addEventListener("click",()=>{cls=Number(b.dataset.c);store.set("cls",cls);renderHome()}));
+
+/* ================= quiz ================= */
+function startChapter(id,fresh,custom){
+ id=String(id);
+ if(custom){bank[MK]={name:"Fix your mistakes",questions:custom};chapterId=MK;srcId=custom.src}
+ else{chapterId=id;srcId=id;ux.last=id;saveUx()}
+ const n=cur().questions.length,sv=chapterId===MK?null:loadProg(chapterId);
+ const resume=!fresh&&sv&&Array.isArray(sv.answers)&&sv.answers.length===n&&sv.answers.some(a=>a!==null);
+ if(resume){position=Math.min(sv.position,n-1);answers=sv.answers;startedAt=Date.now()-(sv.elapsed||0)*1000}
+ else{if(chapterId!==MK)clearProg(chapterId);position=0;answers=Array(n).fill(null);startedAt=Date.now()}
+ combo=0;runBest=0;runXP=0;gains=[];
+ clearInterval(timerHandle);$("timer").textContent="Time 00:00";timerHandle=setInterval(updateTimer,1000);
+ go("quiz");renderQuestion();
+}
+function updateTimer(){if(startedAt)$("timer").textContent="Time "+fmtTime(Math.floor((Date.now()-startedAt)/1000))}
+function comboAt(pos){const qs=cur().questions;let s=0;for(let j=pos;j>=0&&answers[j]===qs[j].k;j--)s++;return s}
+function updateLive(){
+ const qs=cur().questions;let c=0,w=0;
+ answers.forEach((a,i)=>{if(a!==null){a===qs[i].k?c++:w++}});
+ $("liveCorrect").textContent=c+" correct";$("liveIncorrect").textContent=w+" incorrect";
+}
+function setCombo(n,bump){
+ $("comboN").textContent=n;const e=$("combo");e.classList.toggle("hot",n>=3);
+ if(bump){e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")}
+}
+function renderQuestion(){
+ const set=cur(),item=set.questions[position],ans=answers[position];
+ $("chapterLabel").textContent=(chapterId===MK?"Fix your mistakes":"Chapter "+chNum(chapterId)+" · "+set.name);
+ $("counter").textContent="Question "+(position+1)+" of "+set.questions.length;
+ $("progressFill").style.width=((answers.filter(a=>a!==null).length)/set.questions.length*100)+"%";
+ $("question").textContent=item.q;
+ const o=$("options");o.innerHTML="";
+ item.a.forEach((text,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="option";
+  b.innerHTML=`<span class="ltr">${"ABCD"[i]}</span><span class="opt-t">${esc(text)}</span><span class="mark">${ic(i===item.k?"check":"x")}</span>`;
+  if(ans!==null){
+   b.disabled=true;
+   if(i===item.k)b.classList.add("correct");
+   else if(i===ans)b.classList.add("incorrect");
+   else b.classList.add("dim");
+  }
+  b.addEventListener("click",()=>selectAnswer(i));o.appendChild(b);
+ });
+ setCombo(ans===null?(position>0?comboAt(position-1):0):comboAt(position),false);
+ const sh=$("sheet");
+ if(ans!==null){
+  const right=ans===item.k,s=right?comboAt(position):0;
+  sh.className="sheet show "+(right?"good":"bad");
+  $("sheetIc").innerHTML=ic(right?"check":"x");
+  $("sheetTitle").textContent=right?(s>=10?"Legendary! "+s+" in a row":s>=5?"Unstoppable! "+s+" in a row":s>=3?"On fire! "+s+" in a row":"Correct!"):"Not quite";
+  const xp=$("sheetXp");xp.textContent="+"+(gains[position]||0)+" XP";xp.classList.toggle("on",right&&!!gains[position]);
+  $("sheetText").textContent=(right?"":"Correct answer: "+item.a[item.k]+". ")+item.e;
+  $("next").className="btn "+(right?"primary":"danger");
+  document.body.classList.add("has-sheet");
+ }else{sh.className="sheet";document.body.classList.remove("has-sheet")}
+ updateLive();saveProg();
+ $("previous").disabled=position===0;$("prev2").disabled=position===0;
+ $("next").disabled=ans===null;
+ $("qfoot").style.display=ans===null?"flex":"none";
+ $("next").textContent=position===set.questions.length-1?"See score":"Continue";
+}
+function selectAnswer(i){
+ if(answers[position]!==null)return;
+ const item=cur().questions[position],ok=i===item.k,L0=lvl(ux.xp);
+ answers[position]=i;touchDay();ux.todayCount++;ux.total++;
+ let gain=0;
+ if(ok){combo=comboAt(position);runBest=Math.max(runBest,combo);gain=10+Math.min(combo-1,5)*2;ux.xp+=gain;runXP+=gain;ux.bestCombo=Math.max(ux.bestCombo||0,combo)}else combo=0;
+ gains[position]=gain;saveUx();
+ submitAnswer(item._key||(chapterId+":"+position),ok);
+ renderQuestion();
+ setCombo(ok?combo:0,ok);
+ const btn=$("options").children[i];
+ if(ok){
+  SFX.ok(combo);buzz(15);popXP("+"+gain+" XP",btn);
+  if(combo===3){toast("Heating up - 3 in a row","flame")}
+  else if(combo===5){toast("Unstoppable - 5 in a row","flame");burst(50)}
+  else if(combo===10){toast("Legendary - 10 in a row","crown");burst(110)}
+ }else{SFX.bad();buzz([40,40,40])}
+}
+function nextQuestion(){
+ if(position<cur().questions.length-1){position++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"})}
+ else showResult();
+}
+function leaveQuiz(){saveProg();clearInterval(timerHandle);startedAt=0;go("home")}
+
+/* ================= result ================= */
+function nextChapterAfter(id){const c=classOf(id),list=chapterListFor(c),i=list.findIndex(x=>x.id===String(id));return list[i+1]&&list[i+1].count?list[i+1]:null}
+function showResult(){
+ const secs=Math.floor((Date.now()-startedAt)/1000);
+ clearInterval(timerHandle);startedAt=0;
+ const real=chapterId!==MK;if(real)clearProg(chapterId);
+ const set=cur().questions;
+ const correct=answers.reduce((n,a,i)=>n+(a===set[i].k?1:0),0);
+ const incorrect=answers.reduce((n,a,i)=>n+(a!==null&&a!==set[i].k?1:0),0);
+ const skipped=answers.filter(a=>a===null).length;
+ const percent=Math.round(correct/set.length*100);
+ const isBest=real&&percent>best(chapterId);if(isBest)saveBest(chapterId,percent);
+ go("result");
+ $("resultChapter").textContent=set.length+" questions · "+cur().name;
+ animateNum($("scorePercent"),percent,"%",1300);
+ const rf=$("ringFg");rf.style.strokeDasharray="0 100";
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{rf.style.strokeDasharray=percent+" 100"}));
+ const nStars=percent>=85?3:percent>=60?2:percent>=30?1:0,st=$("stars");st.innerHTML="";
+ for(let i=0;i<3;i++){const s=document.createElement("span");s.className="star";s.innerHTML=ic("star");st.appendChild(s);if(i<nStars)setTimeout(()=>s.classList.add("on"),500+i*350)}
+ $("resultTitle").textContent=percent===100?"Perfect score!":percent>=70?"Great work!":percent>=40?"Good effort!":"Keep practising!";
+ $("resultSummary").textContent="You scored "+correct+" out of "+set.length+" points.";
+ $("bestBadge").classList.toggle("on",isBest&&percent>0);
+ $("correctCount").textContent=correct;$("incorrectCount").textContent=incorrect;$("skippedCount").textContent=skipped;
+ $("rXP").textContent="+"+runXP;$("rCombo").textContent=runBest;$("rTime").textContent=fmtTime(secs);
+ $("retry").onclick=()=>real?startChapter(chapterId,true):startChapter(srcId,true);
+ renderReview(set,"all");
+ if(percent>=70){setTimeout(()=>{burst(percent===100?160:100);SFX.win()},350)}
+ else if(percent>0)SFX.level();
+}
+function renderReview(set,f){
+ filter=f;document.querySelectorAll(".fbtn").forEach(b=>b.classList.toggle("on",b.dataset.f===f));
+ const L=$("reviewList");L.innerHTML="";let shown=0;
+ set.forEach((q,i)=>{
+  const a=answers[i],ok=a===q.k;if(f==="bad"&&ok)return;shown++;
+  const d=document.createElement("article");d.className="review"+(ok?"":" bad");
+  d.innerHTML=`<span class="st ${a===null?"sk":ok?"ok":"no"}">${a===null?"Skipped":ok?ic("check")+" Correct":ic("x")+" Incorrect"}</span>
+   <h3>${i+1}. ${esc(q.q)}</h3>
+   <p class="yours ${a!==null&&!ok?"no":""}">Your answer: ${a===null?"Not answered":esc(q.a[a])}</p>
+   <p class="right">Correct answer: ${esc(q.a[q.k])}</p>
+   <p class="why">${esc(q.e)}</p>`;
+  L.appendChild(d);
+ });
+ if(!shown)L.innerHTML='<div class="empty-box">No mistakes here. Perfect!</div>';
+}
+document.querySelectorAll(".fbtn").forEach(b=>b.addEventListener("click",()=>renderReview(cur().questions,b.dataset.f)));
+
+/* ================= controls ================= */
+$("next").addEventListener("click",nextQuestion);
+$("skip").addEventListener("click",()=>{if(answers[position]===null)nextQuestion()});
+const prevQ=()=>{if(position>0){position--;renderQuestion()}};
+$("previous").addEventListener("click",prevQ);$("prev2").addEventListener("click",prevQ);
+$("qClose").addEventListener("click",leaveQuiz);
+$("resBack").addEventListener("click",()=>go("home"));
+document.addEventListener("keydown",e=>{
+ if(view!=="quiz"||$("joinModal").classList.contains("show")||e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key.toLowerCase(),map={"1":0,"2":1,"3":2,"4":3,a:0,b:1,c:2,d:3};
+ if(k in map&&answers[position]===null){const b=$("options").children[map[k]];if(b)b.click()}
+ else if((k==="enter"||k==="arrowright")&&answers[position]!==null&&document.activeElement.tagName!=="BUTTON"){e.preventDefault();nextQuestion()}
+ else if(k==="arrowleft")prevQ();
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&view==="quiz")saveProg()});
+
+/* ================= scoreboard (Supabase, unchanged API) ================= */
+const SB_URL="https://qnxtzudhzwcbngoqpfay.supabase.co",SB_KEY="sb_publishable_JH1Tbz6i--88CsxPA0LfZQ_SnJ7dkBR";
+let player=null,pending=[],lastRows=null;
+try{player=JSON.parse(localStorage.getItem("player"))}catch(e){}
+try{pending=JSON.parse(localStorage.getItem("pending"))||[]}catch(e){}
+const savePlayer=()=>{try{player?localStorage.setItem("player",JSON.stringify(player)):localStorage.removeItem("player")}catch(e){}};
+const savePending=()=>{try{localStorage.setItem("pending",JSON.stringify(pending))}catch(e){}};
+async function rpc(fn,args){const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+const totalMcqs=()=>Object.keys(bank).filter(k=>k!==MK).reduce((n,k)=>n+bank[k].questions.length,0);
+let flushing=false;
+async function flushPending(){
+ if(flushing||!player||!pending.length)return;flushing=true;
+ try{while(pending.length){const[k,c]=pending[0];const ok=await rpc("submit_answer",{p_name:player.name,p_pin:player.pin,p_key:k,p_correct:c});
+  if(ok===false){const j=await rpc("join_player",{p_name:player.name,p_pin:player.pin});if(j&&j.ok)continue;pending.shift();savePending();continue}
+  pending.shift();savePending()}}catch(e){}
+ flushing=false;
+}
+function submitAnswer(key,correct){pending.push([key,correct]);savePending();flushPending()}
+let renameMode=false;
+function showJoin(msg,rename){
+ renameMode=!!rename;
+ $("joinTitle").textContent=renameMode?"Change your name":"Join the scoreboard";
+ $("joinIntro").style.display=renameMode?"none":"block";
+ $("joinNote").style.display=renameMode?"block":"none";
+ $("joinCancel").style.display=renameMode?"block":"none";
+ if(renameMode&&!msg)$("joinName").value=player.name;
+ $("joinErr").style.display=msg?"block":"none";$("joinErr").textContent=msg||"";$("joinModal").classList.add("show");setTimeout(()=>$("joinName").focus(),50)}
+$("joinCancel").addEventListener("click",()=>$("joinModal").classList.remove("show"));
+$("joinForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const name=$("joinName").value.trim();
+ if(renameMode&&player&&name.toLowerCase()===player.name.toLowerCase()){$("joinModal").classList.remove("show");return}
+ const pin=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()+Math.random()).replace(/[^a-z0-9]/gi,"").padEnd(20,"x"),btn=$("joinBtn");
+ btn.disabled=true;btn.textContent="Please wait…";
+ try{const res=await rpc("join_player",{p_name:name,p_pin:pin});
+  if(res&&res.ok){player={name,pin};lastRows=null;savePlayer();$("joinModal").classList.remove("show");if(view==="home")renderHome();await flushPending();loadBoard()}
+  else showJoin(res&&res.error?res.error:"Could not join. Try again.",renameMode);
+ }catch(err){showJoin("Cannot connect right now. Check your internet and try again.",renameMode)}
+ btn.disabled=false;btn.textContent="Continue";
+});
+const initial=n=>esc(String(n).trim().charAt(0).toUpperCase()||"?");
+const isMe=r=>player&&r.name.toLowerCase()===player.name.toLowerCase();
+function renderBoard(rows){
+ lastRows=rows;updateHero();
+ const total=totalMcqs(),mine=rows.find(isMe);
+ const done=mine?Number(mine.done):0,corr=mine?Number(mine.correct):0,pct=n=>(Math.round(n*10)/10).toString();
+ $("meCard").innerHTML=`<div class="me-card"><div class="me-top"><div class="me-rank${mine&&Number(mine.done)>0?({1:" gold",2:" silver",3:" bronze"}[Number(mine.pos)]||""):""}">#${mine?esc(mine.pos):"–"}</div>
+  <div><div class="me-name">${esc(player.name)}</div><div class="me-sub">${done?"Keep going to climb higher":"Solve MCQs to enter the ranking"}</div></div></div>
+  <div class="me-bars"><div class="me-sub" style="margin-bottom:5px">${done} / ${total} MCQs done (${pct(done/total*100)}%)</div><div class="xp-bar"><i style="width:${Math.min(100,done/total*100)}%"></i></div></div>
+  <div class="me-tiles"><div><b>${corr}</b><span>Correct</span></div><div><b>${done?Math.round(corr/done*100):0}%</b><span>Accuracy</span></div></div></div>`;
+ const pd=$("podium"),list=$("lbList");pd.innerHTML="";pd.style.display="none";
+ if(!rows.some(r=>Number(r.done)>0)){list.innerHTML='<div class="empty-box">No scores yet. Solve some MCQs to get on the board!</div>';return}
+ let out="",last=0;
+ rows.forEach(r=>{
+  const pos=Number(r.pos),d=Number(r.done),c=Number(r.correct),acc=d?Math.round(c/d*100):0;
+  if(last&&pos>last+1)out+='<div class="gap">•••</div>';last=pos;
+  out+=`<div class="lb-row${pos<=3?" top"+pos:""}${isMe(r)?" me":""}">
+   <div class="lb-rank">${pos===1?ic("crown"):pos}</div>
+   <div class="lb-av">${initial(r.name)}</div>
+   <div class="lb-main"><div class="lb-name">${esc(r.name)}${isMe(r)?" (you)":""}</div>
+    <div class="lb-sub">${d}/${total} MCQs done<br>${c}/${d} correct</div>
+    <div class="lb-bar"><i style="width:${acc}%"></i></div></div>
+   <div class="lb-acc"><b>${acc}%</b><span>accuracy</span></div></div>`});
+ list.innerHTML='<div class="lb-head"><span class="h-rank">Rank</span><span class="h-name">Player</span><span class="h-acc">Accuracy</span></div>'+out;
+}
+async function loadBoard(){
+ if(!player){
+  $("meCard").innerHTML="";$("podium").innerHTML="";
+  $("lbList").innerHTML='<div class="empty-box">Enter your name to join the scoreboard.<br><br><button class="btn primary" id="joinNow" type="button">Join now</button></div>';
+  $("joinNow").onclick=showJoin;return;
+ }
+ if(!lastRows)$("lbList").innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+ try{await flushPending();let rows;
+  try{rows=await rpc("get_scoreboard",{p_name:player.name,p_limit:20})}catch(e){rows=await rpc("get_scoreboard",{p_name:player.name,p_limit:10})}
+  renderBoard(rows)}
+ catch(e){if(!lastRows){$("lbList").innerHTML='<div class="empty-box">Scoreboard unavailable right now. Check your internet.</div>'}}
+}
+$("refresh").addEventListener("click",()=>{lastRows=null;loadBoard()});
+
+/* ================= boot ================= */
+go("home");
+if(!player)showJoin();else loadBoard();
+</script>
+</body>
+</html>
